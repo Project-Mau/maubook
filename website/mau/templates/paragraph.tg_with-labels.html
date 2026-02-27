@@ -1,0 +1,8 @@
+<p> {{ lines }}</p>
+<p>
+  <ul>
+    {% for role, label in labels.items() %}
+    <li><strong>{{ role }}:</strong> {{ label }}</li>
+    {% endfor %}
+  </ul>
+</p>

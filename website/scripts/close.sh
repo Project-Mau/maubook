@@ -5,19 +5,10 @@ set -e
 
 source ../scripts/common.sh
 
-# Copy back other pages
-for i in $(find ${WEBSITE_OTHER_PAGES_DIR} -iname "*.mau")
-do
-    filename=$(basename ${i})
-    echo "${WEBSITE_CONTENT_DIR}/${filename} --> ../${WEBSITE_OTHER_PAGES_DIR_ROOT}"
-    mv ${WEBSITE_CONTENT_DIR}/${filename} ../${WEBSITE_OTHER_PAGES_DIR_ROOT}
-done
+# Move back other pages
+rm -fr ../${WEBSITE_OTHER_PAGES_DIR_ROOT}
+mv ${WEBSITE_CONTENT_DIR}/${WEBSITE_OTHER_PAGES_DIR} ../${WEBSITE_OTHER_PAGES_DIR_ROOT}
 
-echo
-
-# Copy back sources
-for i in $(find ${WEBSITE_CONTENT_DIR} -iname "*.mau")
-do
-    echo "${i} --> ../${SOURCES_DIR_ROOT}"
-    mv ${i} ../${SOURCES_DIR_ROOT}
-done
+# Move back sources
+rm -fr ../${SOURCES_DIR_ROOT}/*
+mv ${WEBSITE_CONTENT_DIR}/* ../${SOURCES_DIR_ROOT}/

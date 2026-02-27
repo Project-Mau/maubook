@@ -1,0 +1,12 @@
+{% if level <= 6 %}{% set lev=level %}{% else %}{% set lev=6 %}{% endif %}
+
+{% if lev == 1 %}
+<div class="border-bottom mb-7">
+  <h1 id="{{ internal_id }}">{{ content }}</h1>
+</div>
+{% else %}
+<h{{ lev }} id="{{ internal_id }}" class="mt-6">
+  {{ content }} {% if labels %}{{ labels | dictsort | map('join', '=') | join(', ') }}{% endif %}
+</h{{ lev }}>
+{% endif %}
+

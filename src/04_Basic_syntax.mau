@@ -1,6 +1,6 @@
 :pelican.title:Basic Syntax
 
-@if:website:&true
+@if mau.website==true
 ----
 :pelican.series:maubook
 :pelican.series_index:4
@@ -10,16 +10,68 @@
 [id=chapter-basic-syntax]
 = {pelican.title}
 
+.cite Orson Scott Card, _Ender's Game_ (1985)
 [*quote]
 ----
 Some of the newer ones are having trouble because they never really mastered some basic techniques, but they’re working hard and improving.
 ----
-Orson Scott Card, _Ender's Game_ (1985)
+
+In this chapter, we will discuss the most basic Mau nodes: comments and paragraphs.
+
+== Comments
+
+Just like programming languages, Mau supports single-line and multi-line comments. A single line comment uses double slashes
+
+. Mau source
+[*source]
+----
+// This is a comment and won't be rendered
+----
+
+[*rendered]
+----
+This is a sentence.
+
+And another sentence.
+
+// This is a comment and won't be rendered
+----
+
+while multi-line comments are surrounded by four slashes on a separate line
+
+. Mau source
+[*source]
+----
+This is a sentence.
+
+And another sentence.
+
+////
+This is also a comment
+but it's spread on
+multiple lines
+for fun and to be a
+little more readable
+////
+----
+
+[*rendered]
+----
+This is a sentence.
+
+And another sentence.
+
+////
+This is also a comment
+but it's spread on
+multiple lines
+for fun and to be a
+little more readable
+////
+----
 
 
-This and the following chapters will give you an overview of the basic syntax for paragraphs, styles, and other inline elements like links and images. If you are familiar with either Markdown or Asciidoctor none of these will be a surprise to you, but this documentation will describe everything assuming the reader doesn't know any markup language.
 
-The documentation will refer to generic input and output, meaning respectively the Mau source and the final result.
 
 == Paragraphs
 
@@ -92,61 +144,6 @@ This is a sentence.
 And another sentence.
 ----
 
-== Comments
-
-Mau supports single-line and multi-line comments. A single line comment uses double slashes
-
-. Mau source
-[*source]
-----
-This is a sentence.
-
-And another sentence.
-
-// This is a comment and won't be rendered
-----
-
-[*rendered]
-----
-This is a sentence.
-
-And another sentence.
-
-// This is a comment and won't be rendered
-----
-
-while multi-line comments are surrounded by four slashes on a separate line
-
-. Mau source
-[*source]
-----
-This is a sentence.
-
-And another sentence.
-
-////
-This is also a comment
-but it's spread on
-multiple lines
-for fun and to be a
-little more readable
-////
-----
-
-[*rendered]
-----
-This is a sentence.
-
-And another sentence.
-
-////
-This is also a comment
-but it's spread on
-multiple lines
-for fun and to be a
-little more readable
-////
-----
 
 == Include other files
 

@@ -41,15 +41,25 @@ STATIC_PATHS = [
 
 
 MAU = {
-    "website": True,
-    "mau": {
-        "visitor": {
-            "templates_directory": "mau/templates",
-            "pygments": {
-                "html": {
-                    "nowrap": True,
-                },
+    "website": "true",
+    "parser": {
+        "aliases": {
+            "tip": {
+                "args": {"class": "tip", "icon": "lightbulb"},
+                "subtype": "admonition",
             },
+            "demo": {"args": {"demokey": "demovalue"}, "subtype": "demosubtype"},
+        },
+    },
+    "visitor": {
+        "html": {
+            "pretty": "false",
+        },
+        "templates": {
+            "paths": [
+                "mau/templates",
+            ],
+            "providers": ["mau-docs-templates"],
         },
     },
 }
