@@ -7,7 +7,7 @@
 {% else %}
 <h{{ lev }} id="{{ internal_id }}" class="mt-6">
   {{ content }}
-  <a class="js-anchor-link duik-anchorjs-link" href="#{{ internal_id }}" aria-label="Anchor" data-anchorjs-icon="#"></a>
+  {% if lev < 4 %}<a class="js-anchor-link duik-anchorjs-link" href="#{{ internal_id }}" aria-label="Anchor" data-anchorjs-icon="#"></a>{% endif %}
 </h{{ lev }}>
 {% endif %}
 

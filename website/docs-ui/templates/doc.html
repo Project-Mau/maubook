@@ -13,7 +13,7 @@
 <!-- Header -->
 <header class="duik-header">
   <nav class="navbar navbar-dark fixed-top bg-primary flex-nowrap p-0">
-    <a class="navbar-brand bg-md-primary-darker col-md-3 col-xl-2 mr-0 py-3" href="/">The <strong>Mau</strong> Markup Language</a>
+    <a class="navbar-brand bg-md-primary-darker col-md-3 col-xl-2 mr-0 py-3" href="/">The Mau Book</a>
 
     <!-- Header Links -->
     <ul class="navbar-nav duik-header__nav small text-nowrap flex-row px-3 ml-0 ml-sm-3">
@@ -52,14 +52,12 @@
       <!-- Sidebar Nav -->
       <div class="collapse navbar-collapse" id="sidebar-nav">
         <div class="js-scrollbar duik-sidebar-sticky">
-          {% if page.series %}
-          <h5 class="duik-sidebar__heading">{{ page.series.name }}</h5>
+          <h5 class="duik-sidebar__heading ml-1">Chapters</h5>
           <ul class="duik-sidebar__nav">
             {% for p in page.series.all %}
             <li class="duik-sidebar__item"><a class="duik-sidebar__link{% if page.title == p.title %} active{% endif %}" href="/{{ p.url }}">{{ p.title }}</a></li>
             {% endfor %}
           </ul>
-          {% endif %}
         </div>
       </div>
       <!-- End Sidebar Nav -->

@@ -52,9 +52,6 @@ MAU = {
         },
     },
     "visitor": {
-        "html": {
-            "pretty": "false",
-        },
         "templates": {
             "paths": [
                 "mau/templates",

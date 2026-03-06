@@ -1,11 +1,11 @@
 <p> {{ lines }}</p>
 <p>
   <ul>
-    {% if unnamed_args %}
-    <li><strong>Unnamed args:</strong> {{ unnamed_args | join(', ') }}</li>
+    {% if args %}
+    <li><strong>Unnamed arguments:</strong> {{ args | join(', ') }}</li>
     {% endif %}
-    {% if named_args %}
-    <li><strong>Named args:</strong> {{ named_args | dictsort | map('join', '=') | join(', ') }}</li>
+    {% if kwargs %}
+    <li><strong>Named arguments:</strong> {{ kwargs | dictsort | map('join', '=') | join(', ') }}</li>
     {% endif %}
     {# The tag that causes this template to be used is called #with-args, let's filter that out #}
     {% set tagsfilt = tags | reject('eq', 'with-args') | list %}

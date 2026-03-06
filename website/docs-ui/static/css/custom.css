@@ -61,6 +61,10 @@ div.code div.callouts table td {
     color: black
 }
 
+.alert-success {
+    color: black
+}
+
 /* Code highlight styles */
 span.hll-border {
     border: 1px solid black;
