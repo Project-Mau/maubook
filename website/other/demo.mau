@@ -2,17 +2,16 @@
 :pelican.template:demo
 :pelican.save_as:demo.html
 
-
 . Text styles
-[engine=group, group=text-styles, position=header]
+[group=text-styles, position=header]
 ----
 Text can be style using simple inline syntax.
 ----
 
 . Mau source
-[engine=group, group=text-styles, position=source]
+[group=text-styles, position=source]
 ++++
-[*source]
+[@source]
 ----
 Stars identify *strong* text.
 
@@ -25,7 +24,7 @@ Backticks are used for `verbatim` text.
 ++++
 
 . Mau output
-[engine=group, group=text-styles, position=output]
+[group=text-styles, position=output]
 ----
 Stars identify *strong* text.
 
@@ -36,18 +35,19 @@ Carets for ^superscript^ and tildes for ~subscript~.
 Backticks are used for `verbatim` text.
 ----
 
-::blockgroup:text-styles
+<< blockgroup:text-styles
 
 
 
+////
 . Paragraphs
-[engine=group, group=paragraphs, position=header]
+[group=paragraphs, position=header]
 ----
 Paragraphs of text can contain style and macros.
 ----
 
 . Mau source
-[engine=group, group=paragraphs, position=source]
+[group=paragraphs, position=source]
 ++++
 [*source]
 ----
@@ -60,24 +60,24 @@ at [link](https://github.com/Project-Mau/mau).
 ++++
 
 . Mau output
-[engine=group, group=paragraphs, position=output]
+[group=paragraphs, position=output]
 ----
 Paragraphs are separated by empty lines.
 
 Paragraphs can contain macros. The source code can be found at [link](https://github.com/Project-Mau/mau).
 ----
 
-::blockgroup:paragraphs
+<< blockgroup:paragraphs
 
 
 . Variables
-[engine=group, group=variables, position=header]
+[group=variables, position=header]
 ----
 Variables can be defined inside and outside Mau documents and used to customise the output.
 ----
 
 . Mau source
-[engine=group, group=variables, position=source]
+[group=variables, position=source]
 ++++
 [*source, callouts="|"]
 ----
@@ -92,7 +92,7 @@ Macros can render
 ++++
 
 . Mau output
-[engine=group, group=variables, position=output]
+[group=variables, position=output]
 ----
 :answer:42
 :+trueflag:
@@ -103,17 +103,17 @@ Macros can render
 [@if:trueflag:&true](text conditionally, whatever).
 ----
 
-::blockgroup:variables
+<< blockgroup:variables
 
 
 . Headers and footnotes
-[engine=group, group=headers, position=header]
+[group=headers, position=header]
 ----
 Mau has full support for headers and footnotes, and provides commands to insert objects like the ToC.
 ----
 
 . Mau source
-[engine=group, group=headers, position=source]
+[group=headers, position=source]
 ++++
 [*source, callouts="|"]
 ----
@@ -137,7 +137,7 @@ This is a footnote.
 ++++
 
 . Mau output
-[engine=group, group=headers, position=output]
+[group=headers, position=output]
 ----
 = Mau has headers
 
@@ -157,17 +157,17 @@ This is a footnote.
 ::footnotes:
 ----
 
-::blockgroup:headers
+<< blockgroup:headers
 
 
 . Lists
-[engine=group, group=lists, position=header]
+[group=lists, position=header]
 ----
 Mau lists are very flexible and can be easily interrupted and restarted.
 ----
 
 . Mau source
-[engine=group, group=lists, position=source]
+[group=lists, position=source]
 ++++
 [*source, callouts="|"]
 ----
@@ -185,7 +185,7 @@ And can be interrupted
 ++++
 
 . Mau output
-[engine=group, group=lists, position=output]
+[group=lists, position=output]
 ----
 # Lists can be
 # Ordered
@@ -199,17 +199,17 @@ And can be interrupted
 # Automatically
 ----
 
-::blockgroup:lists
+<< blockgroup:lists
 
 
 . Templates
-[engine=group, group=templates, position=header]
+[group=templates, position=header]
 ----
 The true power of Mau is the use of multiple visitors and templating engines. Jinja templates can be used to render content in completely different ways depending on the context.
 ----
 
 . Mau source
-[engine=group, group=templates, position=source]
+[group=templates, position=source]
 ++++
 [*source, callouts="|"]
 ----
@@ -226,7 +226,7 @@ The true power of Mau is the use of multiple visitors and templating engines. Ji
 ++++
 
 . Mau output
-[engine=group, group=templates, position=output]
+[group=templates, position=output]
 ----
 = Templates can transform content
 
@@ -239,17 +239,17 @@ The true power of Mau is the use of multiple visitors and templating engines. Ji
 == And radically change the output!
 ----
 
-::blockgroup:templates
+<< blockgroup:templates
 
 
 . Blocks
-[engine=group, group=blacks, position=header]
+[group=blacks, position=header]
 ----
 Blocks are a powerful structure that can isolate and manipulate the content in different ways.
 ----
 
 . Mau source
-[engine=group, group=blacks, position=source]
+[group=blacks, position=source]
 ++++
 [*source, callouts="|"]
 ----
@@ -272,7 +272,7 @@ Through templates we can heavily customise the output.
 ++++
 
 . Mau output
-[engine=group, group=blacks, position=output]
+[group=blacks, position=output]
 ----
 [*quote]
 ====
@@ -291,7 +291,7 @@ Through templates we can heavily customise the output.
 ====
 ----
 
-::blockgroup:blacks
+<< blockgroup:blacks
 
 
 [*more]
@@ -299,3 +299,4 @@ Mau has many other features like including external content, source code highlig
 
 [*more]
 Read the [link]("\{filename}01_Introduction.mau", "full documentation").
+////
