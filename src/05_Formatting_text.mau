@@ -1,0 +1,238 @@
+:pelican.title:Formatting text
+
+@if mau.website==true
+----
+:pelican.series:maubook
+:pelican.series_index:5
+:pelican.template:doc
+----
+
+[id=chapter-formatting-text]
+= {pelican.title}
+
+
+== Basic styles
+
+Inside paragraphs (and in other elements that support it) you can use *text formatting syntax* that allows you to give text a certain *style*. Text formatting is applied enclosing a set of words between two identical symbols. Currently Mau supports
+
+* `_underscore_`
+* `*star*`
+* `~tilde~`
+* `^caret^`
+* `\`backtick\``
+
+[@source, group=formatting-basic-styles, position=mau]
+----
+Stars identify *strong* text.
+
+Underscores for _emphasized_ text.
+
+Carets for ^superscript^ and tildes for ~subscript~.
+
+Backticks are used for `verbatim` text.
+
+$Dollars_and_percents$ are %used_to_escape_text%
+----
+
+[group=formatting-basic-styles, position=rendered]
+----
+Stars identify *strong* text.
+
+Underscores for _emphasized_ text.
+
+Carets for ^superscript^ and tildes for ~subscript~.
+
+Backticks are used for `verbatim` text.
+
+$Dollars_and_percents$ are %used_to_escape_text%
+----
+
+[@source, html, group=formatting-basic-styles, position=source]
+----
+<p>Stars identify <strong>strong</strong> text.</p>
+
+<p>Underscores for <em>emphasized</em> text.</p>
+
+<p>Carets for <sup>superscript</sup> and tildes for <sub>subscript</sub>.</p>
+
+<p>Backticks are used for <code>verbatim</code> text.</p>
+
+<p>Dollars_and_percents are used_to_escape_text</p>
+----
+
+<< blockgroup:formatting-basic-styles, *docs
+
+[*warning]
+----
+Once again, it's worth reminding you that the rendering above is just the result of the default templates assigned to the styles `star`, `underscore`, and so forth. Nothing prevents you from changing the setup and associate underscore with strong text and stars with emphasized text, for example.
+
+The template engine that allows to customise Mau's behaviour will be introduced in a later chapter.
+----
+
+
+== Split styled text
+
+While paragraphs can be split into multiple contiguous lines, you cannot split styled parts of the paragraph. The beginning and the end of the style must be on the same line.
+
+[@source, group=formatting-split, position=mau]
+----
+This is a *paragraph*
+on _multiple_ lines.
+
+This is _splitting
+the style syntax_,
+and doesn't work.
+----
+
+[group=formatting-split, position=rendered]
+----
+This is a *paragraph*
+on _multiple_ lines.
+
+This is _splitting
+the style syntax_,
+and doesn't work.
+----
+
+[@source, html, group=formatting-split, position=source]
+----
+<p>This is a <strong>paragraph</strong> on <em>multiple</em> lines.</p>
+
+<p>This is _splitting the style syntax_, and doesn't work.</p>
+----
+
+<< blockgroup:formatting-split, *docs
+
+
+== Mixing text styles
+
+The four text styles `underscore`, `star`, `tilde`, and `caret` can be used together with results that depend on the output format.
+
+[@source, group=formatting-mixing, position=mau]
+----
+You can have _*strong and emphasized*_ text.
+
+You can also apply styles to _*`verbatim`*_.
+
+You can have *^strong superscript^* text or ^*superscript strong*^ (with the same result).
+----
+
+[group=formatting-mixing, position=rendered]
+----
+You can have _*strong and emphasized*_ text.
+
+You can also apply styles to _*`verbatim`*_.
+
+You can have *^strong superscript^* text or ^*superscript strong*^ (with the same result).
+----
+
+<< blockgroup:formatting-mixing, *docs
+
+
+== Apply styles to parts of a word
+
+Styles can be applied to parts of words and do not require surrounding spaces.
+
+[@source, group=formatting-parts, position=mau]
+----
+*S*trategic *H*azard *I*ntervention *E*spionage *L*ogistics *D*irectorate
+
+It is completely _counter_intuitive.
+
+Parts of words can be ^super^script or ~sub~script.
+
+There are too many `if`s in this function.
+----
+
+[group=formatting-parts, position=rendered]
+----
+*S*trategic *H*azard *I*ntervention *E*spionage *L*ogistics *D*irectorate
+
+It is completely _counter_intuitive.
+
+Parts of words can be ^super^script or ~sub~script.
+
+There are too many `if`s in this function.
+----
+
+<< blockgroup:formatting-parts, *docs
+
+
+== Verbatim and styled text
+
+The backticks preserve the text verbatim, but also style it as code. This means that style syntax inside backticks is not interpreted.
+
+[@source, group=formatting-verbatim, position=mau]
+----
+Backticks `_*preserve*_` the text verbatim.
+----
+
+[group=formatting-verbatim, position=rendered]
+----
+Backticks `_*preserve*_` the text verbatim.
+----
+
+<< blockgroup:formatting-verbatim, *docs
+
+
+== Escaping style markers with backslash
+
+Using a single style marker like `_` or `*` doesn't trigger any effect. If two or more appear independently on a single line, however, you have to escape them to prevent Mau from styling the text they surround. One way to escape them is to use a backslash
+
+[@source, group=formatting-escape-backslash, position=mau]
+----
+You can use _single *markers.
+
+But you \_need\_ to escape pairs.
+
+Even though you can escape \_just one_ of the two.
+
+If you have \_more than two\_ it's better to just \_escape\_ all of them.
+----
+
+[group=formatting-escape-backslash, position=rendered]
+----
+You can use _single *markers.
+
+But you \_need\_ to escape pairs.
+
+Even though you can escape \_just one_ of the two.
+
+If you have \_more than two\_ it's better to just \_escape\_ all of them.
+----
+
+<< blockgroup:formatting-escape-backslash, *docs
+
+
+== Escaping style markers with dollar and percent
+
+Multiple backslashes can easily become difficult to read, so you can use the dollar sign `$` or the percent sign `%` to escape text.
+
+[@source, group=formatting-escape-dollar-percent, position=mau]
+----
+You $can_just_use_dollars$ and %percents_which_escape_everything%.
+
+Actually $dollars escape %percents%$, and %percents escape $dollars$%.
+----
+
+[group=formatting-escape-dollar-percent, position=rendered]
+----
+You $can_just_use_dollars$ and %percents_which_escape_everything%.
+
+Actually $dollars escape %percents%$, and %percents escape $dollars$%.
+----
+
+<< blockgroup:formatting-escape-dollar-percent, *docs
+
+The purpose of `\`backticks`\` is to format code, while the purpose of dollar `$` and percent `%` is just to make it less complicated to represent text that has a lot of special symbols. Dollars and percents escape each other as they are pretty common symbols that you might need to use.
+
+
+== Special characters
+
+The definition of special character depends on the output format. In HTML, characters like `<` and `>` cannot be used directly as they clash with the markup language syntax. Mau tries as much as possible to automatically escape characters that might be problematic if they don't clash with its own syntax. For example, as this manual is rendered in HTML, I can use the word <tag> without having to escape the angle brackets.
+
+
+== Unicode
+
+Unicode characters can be used directly in the Mau source code, if your editor supports them. This is a volcano: 🌋.
+

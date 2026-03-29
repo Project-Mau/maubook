@@ -1,29 +1,21 @@
 :pelican.title:Lists
 
-@if:website:&true
+@if mau.website==true
 ----
 :pelican.series:maubook
-:pelican.series_index:7
+:pelican.series_index:12
 :pelican.template:doc
 ----
 
 [id=chapter-lists]
 = {pelican.title}
 
-[*quote]
-----
-- “Most people will tell you they know their weaknesses. When asked, they tell you, ‘Well, for one thing I’m overgenerous.’ Come on, then; list yours if you must. That’s what innkeepers are for.”
 
-- “Well, for one thing I’m overgenerous, especially to innkeepers.”
-----
-David Gemmell, _Legend_ (1984)
+== How to create unordered lists
 
-== Unordered lists
+Mau supports the creation of *unordered lists*. You can create them using one or more characters `*` according to the level of the element
 
-Mau supports the creation of lists. You can create unordered lists using one or more characters `*` according to the level of the element
-
-. Mau source
-[*source]
+[@source, group=list-unordered-lists, position=mau, marker_delimiter="|"]
 ----
 * List item
 ** Nested list item
@@ -33,7 +25,7 @@ Mau supports the creation of lists. You can create unordered lists using one or 
 * List item
 ----
 
-[*rendered]
+[group=list-unordered-lists, position=rendered]
 ----
 * List item
 ** Nested list item
@@ -43,12 +35,14 @@ Mau supports the creation of lists. You can create unordered lists using one or 
 * List item
 ----
 
-== Ordered lists
+<< blockgroup:list-unordered-lists, *docs
+
+
+== How to create ordered lists
 
 You can use the character `#` to create an ordered list
 
-. Mau source
-[*source]
+[@source, group=list-ordered-lists, position=mau, marker_delimiter="|"]
 ----
 # Step 1
 # Step 2
@@ -57,7 +51,7 @@ You can use the character `#` to create an ordered list
 # Step 3
 ----
 
-[*rendered]
+[group=list-ordered-lists, position=rendered]
 ----
 # Step 1
 # Step 2
@@ -65,13 +59,15 @@ You can use the character `#` to create an ordered list
 ## Step 2b
 # Step 3
 ----
+
+<< blockgroup:list-ordered-lists, *docs
+
 
 == Mixed lists
 
 You can mix ordered and unordered lists
 
-. Mau source
-[*source]
+[@source, group=list-mixed-lists, position=mau, marker_delimiter="|"]
 ----
 * List item
 ** Nested list item
@@ -81,7 +77,7 @@ You can mix ordered and unordered lists
 * List item
 ----
 
-[*rendered]
+[group=list-mixed-lists, position=rendered]
 ----
 * List item
 ** Nested list item
@@ -91,12 +87,13 @@ You can mix ordered and unordered lists
 * List item
 ----
 
----
+<< blockgroup:list-mixed-lists, *docs
+
+== Lists and spaces
 
 All spaces before or after the initial characters are ignored.
 
-. Mau source
-[*source]
+[@source, group=list-lists-spaces, position=mau, marker_delimiter="|"]
 ----
 * List item
   ** Nested list item
@@ -106,7 +103,7 @@ All spaces before or after the initial characters are ignored.
 *   List item
 ----
 
-[*rendered]
+[group=list-lists-spaces, position=rendered]
 ----
 * List item
   ** Nested list item
@@ -115,13 +112,15 @@ All spaces before or after the initial characters are ignored.
   **    Another nested list item (indented)
 *   List item
 ----
+
+<< blockgroup:list-lists-spaces, *docs
+
 
 == Starting index
 
 For ordered lists, the default starting index is 1, but this can be changed setting an attribute.
 
-. Mau source
-[*source]
+[@source, group=list-starting-index, position=mau, marker_delimiter="|"]
 ----
 [start=42]
 # Step 1
@@ -131,7 +130,7 @@ For ordered lists, the default starting index is 1, but this can be changed sett
 # Step 3
 ----
 
-[*rendered]
+[group=list-starting-index, position=rendered]
 ----
 [start=42]
 # Step 1
@@ -140,12 +139,17 @@ For ordered lists, the default starting index is 1, but this can be changed sett
 ## Step 2b
 # Step 3
 ----
+
+<< blockgroup:list-starting-index, *docs
+
+
+== Split a list
 
 Sometimes, it's useful to have lists split in multiple sections, and have each section continue automatically from the previous one. This can be done setting `start=auto`
 
-. Mau source
-[*source]
+[@source, group=list-split, position=mau, marker_delimiter="|"]
 ----
+[start=42]
 # Step 1
 # Step 2
 
@@ -162,8 +166,9 @@ This is another paragraph that interrupts the list
 # Step 6
 ----
 
-[*rendered]
+[group=list-split, position=rendered]
 ----
+[start=42]
 # Step 1
 # Step 2
 
@@ -180,4 +185,39 @@ This is another paragraph that interrupts the list
 # Step 6
 ----
 
-::footnotes:
+<< blockgroup:list-split, *docs
+
+
+== Labels and arguments
+
+Lists support arguments and labels.
+
+[@source, group=list-labels-arguments, position=mau, marker_delimiter="|"]
+----
+[arg, #tag, *subtype, key=value]
+* A list
+* With arguments
+----
+
+<< blockgroup:list-labels-arguments, *docs
+
+
+== Control conditions
+
+Lists also support control conditions.
+
+[@source, group=list-control, position=mau, marker_delimiter="|"]
+----
+:var:42
+
+// This will be rendered.
+@if var == 42
+* A list
+
+// This will NOT be rendered.
+@if var == 43
+* Another list
+----
+
+<< blockgroup:list-control, *docs
+

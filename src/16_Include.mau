@@ -1,0 +1,224 @@
+:pelican.title:Include
+
+@if mau.website==true
+----
+:pelican.series:maubook
+:pelican.series_index:16
+:pelican.template:doc
+----
+
+[id=chapter-include]
+= {pelican.title}
+
+
+== Including content
+
+Mau allows you to include content with the syntax `<< TYPE`, where `TYPE` is the type of content you want to add to your document.
+
+Included content types range from external media like images to generated content like the table of contents, so the output of the inclusion depends strongly on the type of content. The behaviour of the inclusion syntax `<< TYPE`, however, is shared among all types of included content.
+
+In this chapter, we will cover three basic inclusion types: `image` to include external images, `mau` to include other Mau files, and `raw` to include raw content. In the following chapters, we will discuss advanced include options for Mau files, and generate content like the table of contents and the list of footnotes.
+
+== How to include an image
+
+You can *include an image* in a Mau document with the syntax `<< image:URI`, where `URI` is the location of the image itself. Depending on the target format, the URI can be a local file path (absolute or relative), an HTTP URL, or another type of location.
+
+[@source, group=include-image, position=mau]
+====
+<< image:"https://placehold.co/600x400/orange/white?text=Hello+World"
+====
+
+[group=include-image, position=rendered]
+====
+<< image:"https://placehold.co/600x400/orange/white?text=Hello+World"
+====
+
+<< blockgroup:include-image, *docs
+
+
+== Alternative text and classes
+
+You can specify alternative text and classes that are applied to the included image according to the output format and the template.
+
+[@source, group=include-alt-text-classes, position=mau]
+====
+<< image:"https://unreachab.le/image", alt_text="A beautiful landscape", classes="class1, class2"
+====
+
+[group=include-alt-text-classes, position=rendered]
+====
+<< image:"https://unreachab.le/image", alt_text="A beautiful landscape", classes="class1, class2"
+====
+
+<< blockgroup:include-alt-text-classes, *docs
+
+
+== How to include Mau text
+
+You can also *include files that contain Mau source code* and have them parsed and rendered as part of the document. The example will use the file `aux/included-text.mau` that contains the following code
+
+. aux/included-text.mau
+[@source]
+----
+=== Included content
+
+This is a file with *Mau syntax*.
+----
+
+The file must be reachable by Mau, so the file path must be either absolute or relative to the base path Mau uses when it is executed.
+
+[@source, group=include-mau, position=mau]
+====
+<< mau:aux/included-text.mau
+====
+
+[group=include-mau, position=rendered]
+====
+<< mau:aux/included-text.mau
+====
+
+<< blockgroup:include-mau, *docs
+
+
+== How to include raw content
+
+The macro `[raw]` allows you to inject a raw piece of text directly into a rendered text node like a paragraph. The syntax `<< raw:FILENAME` is the equivalent at a document level, and injects the content of the file `FILENAME` directly into the rendered output.
+
+As it happens for the macro `[raw]`, this method of adding content is tied to the output format, so it should be used sparingly if the target is to render the input into several different forms (e.g. a website and a PDF document).
+
+The example will use the file `aux/included-raw.html` that contains the following code
+
+. aux/included-raw.html
+[@source]
+----
+<p>This is a raw HTML paragraph with a <a href="en.wikipedia.org">link</a></p>
+----
+
+[@source, group=include-raw, position=mau]
+====
+<< raw:aux/included-raw.html
+====
+
+[group=include-raw, position=rendered]
+====
+<< raw:aux/included-raw.html
+====
+
+<< blockgroup:include-raw, *docs
+
+
+== Labels
+
+The include syntax support labels, which might be used for example to create captions for included images.
+
+[@source, group=include-labels, position=mau]
+====
+. A beautiful orange rectangle
+<< image:"https://placehold.co/600x400/orange/white?text=Hello+World"
+====
+
+[group=include-labels, position=rendered]
+====
+. A beautiful orange rectangle
+<< image:"https://placehold.co/600x400/orange/white?text=Hello+World"
+====
+
+<< blockgroup:include-labels, *docs
+
+
+== Inline arguments
+
+The include syntax supports inline arguments. The URI must either be the first unnamed argument or be present among the named ones.
+
+[@source, group=include-inline-arguments, position=mau]
+====
+<< image:"https://placehold.co/300x100/purple/white"
+
+<< image:uri="https://placehold.co/300x100/blue/white"
+====
+
+[group=include-inline-arguments, position=rendered]
+====
+<< image:"https://placehold.co/300x100/purple/white"
+
+<< image:uri="https://placehold.co/300x100/blue/white"
+====
+
+<< blockgroup:include-inline-arguments, *docs
+
+
+== Boxed arguments
+
+Arguments for the include syntax can also be passed in the usual boxed fashion, surrounded by square brackets.
+
+*You cannot, however, mix inline and boxed arguments.*
+
+When you specify boxed arguments you also need to remove the colon after the included media type.
+
+[@source, group=include-boxed-arguments, position=mau]
+====
+["https://placehold.co/300x100/purple/white"]
+<< image
+
+[uri="https://placehold.co/300x100/blue/white"]
+<< image
+====
+
+[group=include-boxed-arguments, position=rendered]
+====
+["https://placehold.co/300x100/purple/white"]
+<< image
+
+[uri="https://placehold.co/300x100/blue/white"]
+<< image
+====
+
+<< blockgroup:include-boxed-arguments, *docs
+
+== Control conditions
+
+The include syntax also support control conditions.
+
+[@source, group=include-control, position=mau]
+====
+:var:42
+
+@if var == 42
+<< image:"https://placehold.co/600x100/green/white?text=This will be rendered"
+
+@if var == 43
+<< image:"https://placehold.co/600x100/red/white?text=This will NOT be rendered"
+====
+
+[group=include-control, position=rendered]
+====
+:var:42
+
+@if var == 42
+<< image:"https://placehold.co/600x100/green/white?text=This will be rendered"
+
+@if var == 43
+<< image:"https://placehold.co/600x100/red/white?text=This will NOT be rendered"
+====
+
+<< blockgroup:include-control, *docs
+
+
+== Include other media types
+
+Mau provides specific code to process the types `image` and `mau`, but the syntax allows you to name any type of media. This will be rendered with a specific template, allowing you a great deal of customisation, even though there will be no specific processing in the parser.
+
+The following example is rendered using a custom template for the type `placehold` that embeds an image created using [link](https://placehold.co) just like you saw above. See the chapter about templates for more information about this.
+
+[@source, group=include-other, position=mau]
+====
+<< placehold: w=600, h=100, bg=48D1CC, text="A custom include!"
+====
+
+[group=include-other, position=rendered]
+====
+<< placehold: w=600, h=100, bg=48D1CC, text="A custom include!"
+====
+
+<< blockgroup:include-other, *docs
+

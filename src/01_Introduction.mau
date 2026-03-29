@@ -10,11 +10,13 @@
 [id=chapter-introduction]
 = {pelican.title}
 
+
 .cite Frank Herbert, _Dune_ (1965)
 [*quote]
 ----
 A beginning is the time for taking the most delicate care that the balances are correct.
 ----
+
 
 Mau is a lightweight markup language heavily inspired by Markdown and AsciiDoc that makes it a breeze to write blog posts or books. If you already know Markdown or AsciiDoc you already know which type of software Mau is, and you will quickly learn its syntax.
 
@@ -25,6 +27,7 @@ This strategy means that Mau provides the following features:
 * Multiple output formats from the same source (HTML, PDF, ...).
 * Highly customisable output through Jinja templates.
 
+
 == Examples
 
 You can see actual examples of rendered Mau documents in the following works:
@@ -34,6 +37,7 @@ You can see actual examples of rendered Mau documents in the following works:
 * The book [link](https://leanpub.com/clean-architectures-in-python, "Clean Architectures in Python") (Mau to PDF).
 
 As you can see, the system is production-ready, and you can start using it today.
+
 
 == Features
 
@@ -47,6 +51,7 @@ Mau's main features are
 * A plugin for HTML output.
 * A plugin for TeX output (since version 3) that can then be compiled into PDF.
 
+
 == Mau versions
 
 This documentation covers Mau version 5.x.
@@ -54,6 +59,7 @@ This documentation covers Mau version 5.x.
 Previous versions are not supported any more and won't receive any bug fixes.
 
 Mau version 5 changed some parts of the Mau syntax in a non-backward compatible way. A section of this documentation will provide a good overview of the major changes.
+
 
 == How to contribute
 
@@ -67,4 +73,3 @@ In particular, you might be interested in:
 
 If you find Mau useful, please spread the word and share the link to this documentation.
 
-::footnotes

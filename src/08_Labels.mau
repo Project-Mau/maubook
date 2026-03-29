@@ -1,0 +1,185 @@
+:pelican.title:Labels
+
+@if mau.website==true
+----
+:pelican.series:maubook
+:pelican.series_index:8
+:pelican.template:doc
+----
+
+[id=chapter-labels]
+= {pelican.title}
+
+
+== How to define labels
+
+You can store a single line of formatted text as a *label* under a given *role* using the syntax `.ROLE LABEL`. Labels are not rendered directly, but attached to the next document node. In the documentation of each node, you will find the list of labels it supports and the role they have in the rendering.
+
+[@source, group=label-define, position=mau]
+----
+.details This is a label with role "details"
+
+The label above will be attached to this paragraph.
+----
+
+<< blockgroup:label-define, *docs
+
+
+== How to use labels
+
+Labels are stored inside a node an are available for the visitor to be inserted in the rendered text. The way they are used, however, depends entirely on the template. While the template engine is a topic for a later chapter, it is worth showing here that labels can be rendered. The following example uses a custom template for a paragraph that attaches all labels as a list under it.
+
+[@source, group=label-use, position=mau]
+----
+.details Some details
+The labels above will be attached to this paragraph and rendered in a list below (thanks to a custom template).
+----
+
+[group=label-use, position=rendered]
+----
+.details Some details
+[#with-labels]
+The labels above will be attached to this paragraph and rendered in a list below (thanks to a custom template).
+----
+
+<< blockgroup:label-use, *docs
+
+
+== Multiple labels
+
+You can define as many labels as you want with different roles.
+
+[@source, group=label-multiple, position=mau]
+----
+.notes Some notes
+.details Some details
+The labels above will be attached to this paragraph and rendered in a list below (thanks to a custom template).
+----
+
+[group=label-multiple, position=rendered]
+----
+.notes Some notes
+.details Some details
+[#with-labels]
+The labels above will be attached to this paragraph and rendered in a list below (thanks to a custom template).
+----
+
+<< blockgroup:label-multiple, *docs
+
+
+== Labels and styled text
+
+Labels can contain Mau syntax just like normal paragraphs.
+
+[@source, group=label-style, position=mau]
+----
+.details This is *a label* with _styles_
+The labels above will be attached to this paragraph and rendered in a list below (thanks to a custom template).
+----
+
+[group=label-style, position=rendered]
+----
+.details This is *a label* with _styles_
+[#with-labels]
+The labels above will be attached to this paragraph and rendered in a list below (thanks to a custom template).
+----
+
+<< blockgroup:label-style, *docs
+
+
+== Default role
+
+The default role for a label is `title`, so you can add a title in two different ways.
+
+[@source, group=label-default-role, position=mau]
+----
+.title This is a title
+This paragraph shows the labels attached to it thanks to a custom template.
+
+. This is also a title
+This paragraph shows the labels attached to it thanks to a custom template.
+----
+
+[group=label-default-role, position=rendered]
+----
+.title This is a title
+[#with-labels]
+This paragraph shows the labels attached to it thanks to a custom template.
+
+. This is also a title
+[#with-labels]
+This paragraph shows the labels attached to it thanks to a custom template.
+----
+
+<< blockgroup:label-default-role, *docs
+
+
+== Blank lines
+
+There can be any amount of blank lines between the label and the node it is attached to.
+
+[@source, group=label-blank-lines, position=mau]
+----
+.title This is a title
+This paragraph shows the labels attached to it thanks to a custom template.
+
+
+
+.title This is a title
+
+This paragraph shows the labels attached to it thanks to a custom template.
+
+
+
+.title This is a title
+
+
+This paragraph shows the labels attached to it thanks to a custom template.
+----
+
+[group=label-blank-lines, position=rendered]
+----
+.title This is a title
+[#with-labels]
+This paragraph shows the labels attached to it thanks to a custom template.
+
+
+
+.title This is a title
+
+[#with-labels]
+This paragraph shows the labels attached to it thanks to a custom template.
+
+
+
+.title This is a title
+
+
+[#with-labels]
+This paragraph shows the labels attached to it thanks to a custom template.
+----
+
+<< blockgroup:label-blank-lines, *docs
+
+== Multiple labels with the same role
+
+Labels are stored in a buffer and attached to the first document node that appears after them. The label buffer contains one single slot per role, so defining two labels with the same role results in the second definition overwriting the first.
+
+[@source, group=label-multiple-same-role, position=mau]
+----
+.details This is the first label
+.details This overwrites the previous label
+.title This doesn't overwrite any label
+This paragraph shows the labels attached to it thanks to a custom template.
+----
+
+[group=label-multiple-same-role, position=rendered]
+----
+.details This is the first label
+.details This overwrites the previous label
+.title This doesn't overwrite any label
+[#with-labels]
+This paragraph shows the labels attached to it thanks to a custom template.
+----
+
+<< blockgroup:label-multiple-same-role, *docs

@@ -1,0 +1,260 @@
+:pelican.title:Macros
+
+@if mau.website==true
+----
+:pelican.series:maubook
+:pelican.series_index:6
+:pelican.template:doc
+----
+
+[id=chapter-macros]
+= {pelican.title}
+
+
+== Text macros
+
+Paragraphs of text can contain *macros*, which implement special commands. The list of available macros is:
+
+* `class`
+* `control`
+* `footnote`
+* `header`
+* `image`
+* `link`
+* `mailto`
+* `raw`
+* `unicode`
+
+The macros `control`, `header` and `footnote` will be discussed later in the sections relative to those concepts.
+
+
+== Macro syntax
+
+Macros come always in the form `[name](arguments)` where `name` is one of the names listed above, and `arguments` is a comma-separated
+list of *unnamed and named arguments*, for example `(unnamed1, unnamed2, name1=value1, name2=value2)`.
+
+
+=== Order of arguments
+
+All unnamed arguments must be specified before named arguments. For example, the following syntax is invalid: `(unnamed1, name1=value1, name2=value2, unnamed2)`.
+
+The amount of spaces between commas is irrelevant, and can be zero. The following versions of macro arguments are all valid
+
+* `(unnamed1,name1=value1)`
+* `(unnamed1, name1=value1)`
+* `(unnamed1, name1 = value1)`
+* `(unnamed1,   name1   =   value1)`
+
+
+=== Quoted arguments
+
+Arguments can always be quoted to make the source code easier to read. They however must be quoted when they contains ambiguous characters like a space, a comma, a closing round bracket. The following versions of macro arguments are all valid
+
+* `(argument1, argument2)`
+* `("argument1", argument2)`
+* `("argument with a space", argument2)`
+* `("argument, with a comma", argument2)`
+* `("argument, with a bracket)", argument2)`
+
+while the following are not, because the missing quotes make the syntax ambiguous
+
+* `(argument, with a comma, argument2)`
+* `(argument, with a bracket), argument2)`
+
+
+== Macro class
+
+The macro `class` attaches the given classes to a piece of text, if those are supported by the output format. In HTML, those become part of the tag attribute `class` and can be targeted by CSS.
+
+[@source, group=macro-class, position=mau]
+----
+Some [class]("text with classes", class1, class2). 
+----
+
+[group=macro-class, position=rendered]
+----
+Some [class]("text with classes", class1, class2). 
+----
+
+[@source, html, group=macro-class, position=source]
+----
+<p>Some <span class="class1 class2">text with classes</span>.</p>
+----
+
+<< blockgroup:macro-class, *docs
+
+
+== Macro control
+
+The macro `control` is used to render text conditionally. The macro will be introduced in a later chapter.
+
+
+== Macro footnote
+
+The macro `footnote` is used to create an internal link to a footnote. The macro will be introduced in a later chapter.
+
+
+== Macro header
+
+The macro `header` is used to create an internal link to a document header. The macro will be introduced in a later section.
+
+
+== Macro image
+
+The macro `image` embeds an image file in a paragraph.
+
+[@source, group=macro-image, position=mau]
+----
+An embedded image [image]("https://placehold.co/40")
+----
+
+[group=macro-image, position=rendered]
+----
+An embedded image [image]("https://placehold.co/40")
+----
+
+[@source, html, group=macro-image, position=source]
+----
+<p>An embedded image <span class="image"><img src="https://placehold.co/40"></span></p>
+----
+
+<< blockgroup:macro-image, *docs
+
+
+== Macro link
+
+The macro `link` creates a hyperlink.
+
+[@source, group=macro-link-with-text, position=mau]
+----
+A link with text: [link](www.wikipedia.org, "the free encyclopedia").
+----
+
+[group=macro-link-with-text, position=rendered]
+----
+A link with text: [link](www.wikipedia.org, "the free encyclopedia").
+----
+
+[@source, html, group=macro-link-with-text, position=source]
+----
+<p>A link with text: <a href="www.wikipedia.org">the free encyclopedia</a>.</p>
+----
+
+<< blockgroup:macro-link-with-text, *docs
+
+=== Automatic link text
+
+If no text is added to the macro, the text of the link will be the link itself.
+
+[@source, group=macro-link-without-text, position=mau]
+----
+Both paragraphs have the same output.
+
+This is a link: [link](https://www.wikipedia.org).
+
+This is a link: [link](https://www.wikipedia.org, https://www.wikipedia.org).
+----
+
+[group=macro-link-without-text, position=rendered]
+----
+Both paragraphs have the same output.
+
+This is a link: [link](https://www.wikipedia.org).
+
+This is a link: [link](https://www.wikipedia.org, https://www.wikipedia.org).
+----
+
+[@source, html, group=macro-link-without-text, position=source]
+----
+<p>Both paragraphs have the same output.</p>
+
+<p>This is a link: <a href="https://www.wikipedia.org">https://www.wikipedia.org</a>.</p>
+
+<p>This is a link: <a href="https://www.wikipedia.org">https://www.wikipedia.org</a>.</p>
+----
+
+<< blockgroup:macro-link-without-text, *docs
+
+
+== Macro mailto
+
+The macro `mailto` works like the macro `link` but creates a `mailto:` connection.
+
+[@source, group=macro-mailto, position=mau]
+----
+Send an email to [mailto](info@project-mau.org).
+
+Send an email to [mailto](info@project-mau.org, "this address").
+----
+
+[group=macro-mailto, position=rendered]
+----
+Send an email to [mailto](info@project-mau.org).
+
+Send an email to [mailto](info@project-mau.org, "this address").
+----
+
+[@source, html, group=macro-mailto, position=source]
+----
+<p>Send an email to <a href="mailto:info@project-mau.org">info@project-mau.org</a>.</p>
+
+<p>Send an email to <a href="mailto:info@project-mau.org">this address</a>.</p>
+----
+
+<< blockgroup:macro-mailto, *docs
+
+
+== Macro raw
+
+Sometimes we need to include text in a paragraph verbatim but do not want to style it as code. The text can be either escaped with the techniques shown before (in particular using `$$` and `$$`), or inserted with the macro `raw`.
+
+[@source, group=macro-raw, position=mau]
+----
+This is Mau syntax: [raw]("$escaped$")
+
+This is an HTML tag: [raw]("<span>some text</span>")
+
+For comparison, this is the HTML tag in verbatim: `<span>some text</span>`
+----
+
+[group=macro-raw, position=rendered]
+----
+This is Mau syntax: [raw]("$escaped$")
+
+This is an HTML tag: [raw]("<span>some text</span>")
+
+For comparison, this is the HTML tag in verbatim: `<span>some text</span>`
+----
+
+[@source, html, group=macro-raw, position=source]
+----
+<p>This is Mau syntax: $escaped$</p>
+
+<p>This is an HTML tag: <span>some text</span></p>
+
+<p>For comparison, this is the HTML tag in verbatim: <code>&lt;span&gt;some text&lt;/span&gt;</code></p>
+----
+
+<< blockgroup:macro-raw, *docs
+
+
+== Macro unicode
+
+The macro `unicode` is used to add a Unicode data point to a piece of text. This is useful if you have the data points and do not want to copy and paste the Unicode characters directly into the text.
+
+[@source, group=macro-unicode, position=mau]
+----
+Volcano: [unicode](1F30B)
+----
+
+[group=macro-unicode, position=rendered]
+----
+Volcano: [unicode](1F30B)
+----
+
+[@source, html, group=macro-unicode, position=source]
+----
+<p>Volcano: 🌋</p>
+----
+
+<< blockgroup:macro-unicode, *docs

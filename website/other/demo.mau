@@ -5,7 +5,7 @@
 . Text styles
 [group=text-styles, position=header]
 ----
-Text can be style using simple inline syntax.
+Text can be styled using simple inline syntax.
 ----
 
 . Mau source
@@ -38,8 +38,6 @@ Backticks are used for `verbatim` text.
 << blockgroup:text-styles
 
 
-
-////
 . Paragraphs
 [group=paragraphs, position=header]
 ----
@@ -49,7 +47,7 @@ Paragraphs of text can contain style and macros.
 . Mau source
 [group=paragraphs, position=source]
 ++++
-[*source]
+[@source]
 ----
 Paragraphs are separated by empty lines.
 
@@ -79,15 +77,14 @@ Variables can be defined inside and outside Mau documents and used to customise 
 . Mau source
 [group=variables, position=source]
 ++++
-[*source, callouts="|"]
+[@source]
 ----
 :answer:42
-:+trueflag:
 
 Mau supports variables. The answer is {answer}.
 
-Macros can render
-[@if:trueflag:&true](text conditionally, whatever).
+@if answer == 42
+This paragraph is rendered conditionally.
 ----
 ++++
 
@@ -95,12 +92,11 @@ Macros can render
 [group=variables, position=output]
 ----
 :answer:42
-:+trueflag:
 
 Mau supports variables. The answer is {answer}.
 
-Macros can render
-[@if:trueflag:&true](text conditionally, whatever).
+@if answer == 42
+This paragraph is rendered conditionally.
 ----
 
 << blockgroup:variables
@@ -109,30 +105,24 @@ Macros can render
 . Headers and footnotes
 [group=headers, position=header]
 ----
-Mau has full support for headers and footnotes, and provides commands to insert objects like the ToC.
+Mau has full support for headers and footnotes.
 ----
 
 . Mau source
 [group=headers, position=source]
 ++++
-[*source, callouts="|"]
+[@source]
 ----
 = Mau has headers
 
 == Mau has subheaders
 
-A ToC can be created with
-
-::toc:
+[footnote=note]
+@@@@
+This is a footnote.
+@@@@
 
 Paragraphs can contain footnotes[footnote](note).
-
-[*footnote, note]
-====
-This is a footnote.
-====
-
-::footnotes:
 ----
 ++++
 
@@ -143,18 +133,12 @@ This is a footnote.
 
 == Mau has subheaders
 
-A ToC can be created with
-
-::toc:
+[footnote=note]
+@@@@
+This is a footnote.
+@@@@
 
 Paragraphs can contain footnotes[footnote](note).
-
-[*footnote, note]
-====
-This is a footnote.
-====
-
-::footnotes:
 ----
 
 << blockgroup:headers
@@ -169,7 +153,7 @@ Mau lists are very flexible and can be easily interrupted and restarted.
 . Mau source
 [group=lists, position=source]
 ++++
-[*source, callouts="|"]
+[@source]
 ----
 # Lists can be
 # Ordered
@@ -202,96 +186,36 @@ And can be interrupted
 << blockgroup:lists
 
 
-. Templates
-[group=templates, position=header]
-----
-The true power of Mau is the use of multiple visitors and templating engines. Jinja templates can be used to render content in completely different ways depending on the context.
-----
-
-. Mau source
-[group=templates, position=source]
-++++
-[*source, callouts="|"]
-----
-= Templates can transform content
-
-== And radically change the output!
-
-[#alternate]
-= Templates can transform content
-
-[#alternate]
-== And radically change the output!
-----
-++++
-
-. Mau output
-[group=templates, position=output]
-----
-= Templates can transform content
-
-== And radically change the output!
-
-[#alternate]
-= Templates can transform content
-
-[#alternate]
-== And radically change the output!
-----
-
-<< blockgroup:templates
-
-
 . Blocks
-[group=blacks, position=header]
+[group=blocks, position=header]
 ----
 Blocks are a powerful structure that can isolate and manipulate the content in different ways.
 ----
 
 . Mau source
-[group=blacks, position=source]
+[group=blocks, position=source]
 ++++
-[*source, callouts="|"]
+[@source]
 ----
+.cite Anonymous
 [*quote]
-====
+@@@@
 Blocks can be used in multiple ways such as quotes.
-====
-Anonymous
-
-[*admonition, note, "fas fa-info"]
-====
-Or admonitions, but not only.
-====
-
-[*callout]
-====
-Through templates we can heavily customise the output.
-====
+@@@@
 ----
 ++++
 
 . Mau output
-[group=blacks, position=output]
+[group=blocks, position=output]
 ----
+.cite Anonymous
 [*quote]
-====
-Blocks can be used in multiple ways.
-====
-Anonymous
-
-[*admonition, note, "fas fa-info"]
-====
-Or admonitions, but not only.
-====
-
-[*callout]
-====
-Through templates we can heavily customise the output.
-====
+@@@@
+Blocks can be used in multiple ways such as quotes.
+@@@@
 ----
 
-<< blockgroup:blacks
+<< blockgroup:blocks
 
 
 [*more]
@@ -299,4 +223,3 @@ Mau has many other features like including external content, source code highlig
 
 [*more]
 Read the [link]("\{filename}01_Introduction.mau", "full documentation").
-////

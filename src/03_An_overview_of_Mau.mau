@@ -10,19 +10,17 @@
 [id=chapter-an-overview-of-mau]
 = {pelican.title}
 
-.cite Isaac Asimov, _Foundation_ (1951)
-[*quote]
-----
-Gaal said finally, “Surely that is not a complete representation.”
-
-“No, not complete,” said Seldon. “I am glad you do not accept my word blindly. However, this is an approximation which will serve to demonstrate the proposition. Will you accept that?”
-
-“Subject to my later verification of the derivation of the function, yes.” Gaal was carefully avoiding a possible trap.
-----
 
 == How Mau processes documents
 
 Mau documents go through three major processing steps: lexing, parsing, and rendering.
+
+[@source]
+----
+
+         lexer             parser            visitor
+Source ---------> Tokens ----------> Nodes -----------> Rendered text
+----
 
 *Lexing* is the simplest of such steps and nothing much happens other than a simple split of the source file into tokens.
 
@@ -62,13 +60,14 @@ Mau parses each of these nodes, checking their syntax and creating child nodes t
 
 This is a paragraph with *styles* and macros [class]("applied to text", "highlight").
                          ^                      ^
-                         +-- Style 'star'         +-- Macro 'class'
-                             |                        |
-                             +-- Text "styles"        +-- Text "applied to text"
-                                                      +-- Classes ["highlight"]
+                         +-- Style 'star'       +-- Macro 'class'
+                             |                      |
+                             +-- Text "styles"      +-- Text "applied to text"
+                                                    +-- Classes ["highlight"]
 ----
 
 The nodes used to represent text, as found for example inside headers, lists, paragraphs, as *text nodes*.
+
 
 == Document nodes
 
@@ -85,6 +84,7 @@ The list of document nodes that Mau accepts is:
 * Lists
 * Paragraphs
 * Variables
+
 
 == Text nodes
 
@@ -105,12 +105,12 @@ Inside paragraphs, lists, and other document nodes, it is possible to create tex
 ** Raw
 ** Unicode
 
+
 == The manual
 
 The next chapter of the manual will introduce text and document nodes starting from the simplest syntax and building up to the more complex nodes. This will help to learn Mau in a gentle and rational way.
 
 To make the most out of these chapters, we recommend having a text editor and a terminal handy, where you can experiment writing and processing Mau code.
-TODO: provide a demo environment with a good HTML stylesheet and template.
 
 In the manual, you will be shown an example of the Mau source and (as much as possible) a rendering of that syntax like you see below
 
@@ -125,4 +125,117 @@ Some Mau source
 The rendered version of the source.
 ----
 
-Should you want to jump to the explanation of a specific node, at the end of the book you will find an alphabetical index of all nodes with a recap of their syntax, the supported options and templates, and plenty of examples.
+Should you want to jump to the explanation of a specific node, at the end of the book you will find a comprehensive reference of all node types with their syntax, supported options, and template fields.
+
+
+== Set up a test environment
+
+The best way to use this manual is to read it chapter by chapter, trying to run the code that is shown in the examples. In this section you will set up a minimal environment that produces visually pleasant output in your browser, so you won't be forced to read raw HTML in your editor (which, however, you can still do if you feel inclined).
+
+=== Prerequisites
+
+Make sure you have installed Mau and the HTML visitor plugin as described in the previous chapter. In summary
+
+[@source]
+----
+pip install mau mau-html-visitor
+----
+
+=== Create the project directory
+
+Create a fresh directory and the files described below
+
+[@source]
+----
+mkdir mau-playground && cd mau-playground
+mkdir templates
+----
+
+The directory structure will be
+
+[@source]
+----
+mau-playground/
+  templates/
+    document.html
+  config.yaml
+  test.mau
+----
+
+=== The configuration file
+
+Create the file `config.yaml` with the following content
+
+. config.yaml
+[@source, yaml]
+----
+visitor:
+  html:
+    pretty: true
+  templates:
+    paths:
+      - templates
+----
+
+This tells Mau where to find template files and enables pretty-printed HTML output. We will introduce configuration values while we explore Mau's syntax and give a detailed overview of all possible configuration keys in one of the final chapters.
+
+Please keep in mind that pretty printing HTML often introduces unwanted spaces in `<code>` and `<pre>` tags. It is turned on here mostly because for the first examples you might want to look at the HTML code yourself. Feel free to turn it off at any time with `pretty: false` or simply removing the whole key `html`.
+
+=== The document template
+
+Create the file `templates/document.html` with the following content
+
+. templates/document.html
+[@source, html+jinja]
+----
+<html>
+  <head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/richleland/pygments-css@master/monokai.css">
+  </head>
+  <body>{{ content }}</body>
+</html>
+----
+
+This is a Jinja template. The syntax `{{ content }}` injects the content of the document. The two CSS links pull in [link]("https://watercss.kognise.dev/", "Water.css") for beautiful default typography and a [link]("https://pygments.org/", "Pygments") theme for source code highlighting. Templates will be discussed in great detail in a later chapter.
+
+[*tip]
+----
+[link]("https://watercss.kognise.dev/", "Water.css") is a beautiful minimal drop-in collection of CSS styles developed by [Lexi Mattick](https://github.com/kognise). Thanks Lexi!
+----
+
+=== Your first document
+
+Create the file `test.mau`
+
+. test.mau
+[@source]
+----
+= Hello Mau
+
+This is an example written in *Mau*.
+----
+
+=== Compile and view
+
+To render any source file you create in this directory, run
+
+[@source]
+----
+mau -c config.yaml -i SOURCE_FILE -t mau_html_visitor:HtmlVisitor -o OUTPUT_FILE
+----
+
+So, for our test file the command is
+
+[@source]
+----
+mau -c config.yaml -i test.mau -t mau_html_visitor:HtmlVisitor -o test.html
+----
+
+Open `test.html` with your browser and you should see a nicely formatted page with a header and a paragraph.
+
+
+[*tip]
+----
+Leave the browser tab open. Every time you want to try out a piece of Mau syntax, edit `test.mau`, re-run the command above, and refresh the browser page. Throughout this manual, you will see suggestions to try the examples in your test environment.
+----

@@ -1,0 +1,267 @@
+:pelican.title:Control
+
+@if mau.website==true
+----
+:pelican.series:maubook
+:pelican.series_index:10
+:pelican.template:doc
+----
+
+[id=chapter-control]
+= {pelican.title}
+
+
+== How to define control conditions
+
+Mau provides ways to render document nodes conditionally. The syntax of *control conditions* is `@if CONDITION`, where `CONDITION` is always in the form `VARIABLE==VALUE` or `VARIABLE!=VALUE`.
+
+[@source, group=control-condition-define, position=mau, marker_delimiter="|"]
+----
+:answer:42
+
+@if answer==42
+
+The condition above will influence this paragraph
+----
+
+<< blockgroup:control-condition-define, *docs
+
+
+== How to use control conditions
+
+Control conditions behave like labels and arguments, and are attached to the next document node. They decide if the node is saved in the AST or not. If the condition is true, the node is saved as usual, while if the condition is false the node is still created but not saved.
+
+[@source, group=control-condition-use, position=mau, marker_delimiter="|"]
+----
+:answer:42
+
+@if answer==42
+This paragraph will be rendered.
+
+@if answer!=42
+This paragraph will not be rendered.
+----
+
+[group=control-condition-use, position=rendered]
+----
+:answer:42
+
+@if answer==42
+This paragraph will be rendered.
+
+@if answer!=42
+This paragraph will not be rendered.
+----
+
+<< blockgroup:control-condition-use, *docs
+
+
+== Condition syntax
+
+The amount of spaces before the condition and around `==` or `!=` is irrelevant.
+
+[@source, group=control-condition-syntax, position=mau, marker_delimiter="|"]
+----
+:answer:42
+
+@if answer==42
+This paragraph will be rendered.
+
+@if answer == 42
+This paragraph will be rendered.
+
+@if   answer   ==   42
+This paragraph will be rendered.
+----
+
+[group=control-condition-syntax, position=rendered]
+----
+:answer:42
+
+@if answer==42
+This paragraph will be rendered.
+
+@if answer == 42
+This paragraph will be rendered.
+
+@if   answer   ==   42
+This paragraph will be rendered.
+----
+
+<< blockgroup:control-condition-syntax, *docs
+
+== Control, labels and attachments
+
+As mentioned before, control conditions do not prevent the node from being created. They can only prevent it from being added to the AST.
+
+This means that whether the attached condition is true or false, *nodes must always be valid* and *labels and arguments will be attached to them*.
+
+[@source, group=control-labels-attachments, position=mau, marker_delimiter="|"]
+----
+:answer:42
+
+. Some title
+@if answer!=42
+This paragraph will not be rendered.
+
+This paragraph will NOT receive the title "Some title".
+----
+
+[group=control-labels-attachments, position=rendered]
+----
+:answer:42
+
+. Some title
+@if answer!=42
+This paragraph will not be rendered.
+
+This paragraph will NOT receive the title "Some title".
+----
+
+<< blockgroup:control-labels-attachments, *docs
+
+
+== Control text nodes
+
+Mau provides a way to conditionally render pieces of text (e.g. in paragraphs) through the two control macros `if` and `ifeval`.
+
+The macro `if` is very similar to the control node seen above. The full syntax of the macro is `[if:CONDITION](TRUE_CASE, FALSE_CASE)`, and it will return the value of `TRUE_CASE` if the `CONDITION` is true, else the value of `FALSE_CASE`.
+
+[@source, group=control-text-nodes-if, position=mau, marker_delimiter="|"]
+----
+:answer:42
+
+This paragraph will contain [if:answer==42]("the answer", "random words").
+----
+
+[group=control-text-nodes-if, position=rendered]
+----
+:answer:42
+
+This paragraph will contain [if:answer==42]("the answer", "random words").
+----
+
+<< blockgroup:control-text-nodes-if, *docs
+
+
+== Macro conditions
+
+As for the control node `@if`, the macros support both conditions: `==` and `!=`.
+
+[@source, group=control-text-nodes-conditions, position=mau, marker_delimiter="|"]
+----
+:+var:
+
+The option is [if:var!=true]("disabled", "enabled").
+----
+
+[group=control-text-nodes-conditions, position=rendered]
+----
+:+var:
+
+The option is [if:var!=true]("disabled", "enabled").
+----
+
+<< blockgroup:control-text-nodes-conditions, *docs
+
+
+== Conditional evaluation
+
+The macro `ifeval` has the same syntax `[ifeval:CONDITION](TRUE_CASE, FALSE_CASE)` but doesn't output the value of its true and false cases. Rather, it uses the result as the name of a variable, and return its value.
+
+[@source, group=control-conditional-evaluation, position=mau, marker_delimiter="|"]
+----
+:language:en
+:title_en: The Neverending Story
+:title_de: Die Unendliche Geschichte
+
+The title is: [ifeval:language==en](title_en, title_de)
+----
+
+[group=control-conditional-evaluation, position=rendered]
+----
+:language:en
+:title_en: The Neverending Story
+:title_de: Die Unendliche Geschichte
+
+The title is: [ifeval:language==en](title_en, title_de)
+----
+
+<< blockgroup:control-conditional-evaluation, *docs
+
+
+== Default values
+
+For both `if` and `ifeval` the true case is mandatory, while the false case defaults to an empty value. In both cases, this means that no text will be inserted.
+
+[@source, group=control-default-values, position=mau, marker_delimiter="|"]
+----
+:answer:42
+:remark:The universe is big!
+
+This is a sentence. [if:answer==100]("This is another sentence.")
+
+Earth is small. [if:answer==100](remark)
+----
+
+[group=control-default-values, position=rendered]
+----
+:answer:42
+:remark:The universe is big!
+
+This is a sentence. [if:answer==100]("This is another sentence.")
+
+Earth is small. [if:answer==100](remark)
+----
+
+<< blockgroup:control-default-values, *docs
+
+
+== Lazy evaluation
+
+The macro `ifeval` looks up variables only when they are needed. This means that if the test is successful the negative case might safely mention a variable that does not exist.
+
+[@source, group=control-lazy-evaluation, position=mau, marker_delimiter="|"]
+----
+:answer:42
+:remark:The universe is big!
+
+Earth is small. [ifeval:answer==42](remark, doesnotexist)
+----
+
+[group=control-lazy-evaluation, position=rendered]
+----
+:answer:42
+:remark:The universe is big!
+
+Earth is small. [ifeval:answer==42](remark, doesnotexist)
+----
+
+<< blockgroup:control-lazy-evaluation, *docs
+
+
+== Mau syntax in variables
+
+Both the macro `if` and `ifeval` inject the resulting text and then Mau renders it. This means that if the true/false cases of `if` or the values of the variables for `ifeval` contain Mau syntax, this will be properly rendered.
+
+[@source, group=control-mau-syntax, position=mau, marker_delimiter="|"]
+----
+:answer:42
+:remark:The _universe_ is *big*!
+
+Such [if:answer==42]("a *beautiful* day!")
+
+Earth is small. [ifeval:answer==42](remark)
+----
+
+[group=control-mau-syntax, position=rendered]
+----
+:answer:42
+:remark:The _universe_ is *big*!
+
+Such [if:answer==42]("a *beautiful* day!")
+
+Earth is small. [ifeval:answer==42](remark)
+----
+
+<< blockgroup:control-mau-syntax, *docs
