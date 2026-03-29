@@ -1,6 +1,6 @@
 :pelican.title:An overview of Mau
 
-@if:website:&true
+@if mau.website==true
 ----
 :pelican.series:maubook
 :pelican.series_index:3
@@ -10,207 +10,232 @@
 [id=chapter-an-overview-of-mau]
 = {pelican.title}
 
-[*quote]
-----
-Gaal said finally, “Surely that is not a complete representation.”
-
-“No, not complete,” said Seldon. “I am glad you do not accept my word blindly. However, this is an approximation which will serve to demonstrate the proposition. Will you accept that?”
-
-“Subject to my later verification of the derivation of the function, yes.” Gaal was carefully avoiding a possible trap.
-----
-Isaac Asimov, _Foundation_ (1951)
 
 == How Mau processes documents
 
 Mau documents go through three major processing steps: lexing, parsing, and rendering.
 
+[@source]
+----
+
+         lexer             parser            visitor
+Source ---------> Tokens ----------> Nodes -----------> Rendered text
+----
+
 *Lexing* is the simplest of such steps and nothing much happens other than a simple split of the source file into tokens.
 
-*Parsing* is the core of the Mau language, where the tokens are converted into nodes of an Abstract Syntax Tree. Such nodes capture the information about part of the document (such as a paragraph, a title, an image) and contain children nodes, that ideally are the parts of the document "contained" in the node.
+*Parsing* is the core of the Mau language, where the tokens are converted into nodes of an Abstract Syntax Tree. Such nodes capture the information about part of the document (such as a paragraph, a title, an image) and contain children nodes. This way, Mau captures the structure and the content of the document.
 
-*Rendering* is the final step in which the nodes of the AST are converted into a destination format by a visitor.
+*Visiting* is the final step in which the nodes of the AST are converted into a destination format.
 
-There are three categories of nodes in Mau:
 
-* *Document nodes* are objects that are created on a new line of text and need to be separated from other parts of the document by at least one empty line. Examples of document nodes are paragraphs, headers, lists.
-* *Text nodes* are objects that are all part of the same block of text without newlines. Examples of text nodes are: text, styles, macros.
-* *Automatic nodes* are objects that are created automatically by Mau, usually as children of other objects. Example of automatic nodes are: titles, list entries, source code callouts.
+== Nodes
 
-For example
+Roughly speaking, Mau scans the document and identifies *document nodes*. These are nodes that exist on one or more contiguous lines, and are separated by one or more empty lines. For example
 
-[*source]
+[@source]
 ----
-= A title <---------- HEADER (document node)
+= A title <---------- HEADER (a single line)
 
-* Element 1 <-------- LIST (document node)
+* Element 1 <-------- LIST (3 consecutive lines)
 * Element 2
 * Element 3
 
-This is some text <-- PARAGRAPH (document node)
-split on multiple     that contains text nodes
-_lines_.              (TEXT and STYLE).
+This is some text <-- PARAGRAPH (3 consecutive lines)
+split on multiple     
+contiguous lines.
+
+This is another <---- PARAGRAPH (2 consecutive lines)
+paragraph.
 ----
 
-Mau nodes can be nested. For example, when you create a list all list entries are children of the node that represents the whole list.
+Mau parses each of these nodes, checking their syntax and creating child nodes to build the AST. For example
 
-[*source]
+[@source]
 ----
-+-------------- LIST (document node)
-|                |
-v                |
-* Element 1 <--- + LIST ENTRY (automatic node)
-* Element 2 <--- + LIST ENTRY (automatic node)
-* Element 3 <--- + LIST ENTRY (automatic node)
-----
+= A title
+^  ^
+|  +------------------ Text "A title"
++--------------------- Level 1
 
-Other examples are the title (child) of a figure (parent) or the paragraphs (children) of an admonition (parent). Children are also given a specific position (or role) in the parent. For example, some text might belong to an admonition as title or as body.
-
-[*source]
-----
-. Very important fact <-- TITLE (automatic node)
-                           [belongs to BLOCK in position "title"]
-
-==== <------------------- BLOCK (document node)
-
-This is something <------ PRIMARY CONTENT (automatic node)
-you should know.           [belongs to BLOCK in position "primary"]
-
-====
+This is a paragraph with *styles* and macros [class]("applied to text", "highlight").
+                         ^                      ^
+                         +-- Style 'star'       +-- Macro 'class'
+                             |                      |
+                             +-- Text "styles"      +-- Text "applied to text"
+                                                    +-- Classes ["highlight"]
 ----
 
+The nodes used to represent text, as found for example inside headers, lists, paragraphs, as *text nodes*.
 
-The relationship between parent node and children will be clarified in the section of the book that discusses templates.
 
-== Node properties
+== Document nodes
 
-Both document and text nodes have properties that will be explained in detail in the following chapters.
+The list of document nodes that Mau accepts is:
 
-=== Type
+* Arguments
+* Blocks
+* Commands
+* Controls
+* Headers
+* Horizontal rules
+* Includes
+* Labels
+* Lists
+* Paragraphs
+* Variables
 
-Mau components have a type, which is defined by the syntax used to create them, for example paragraph, title, list. The type is used to decide how to process the information in the Mau document and to select a suitable template. For example, a header will store the text value and an independent node, while a title will be attached to the next document node.
 
-[*source]
+== Text nodes
+
+Inside paragraphs, lists, and other document nodes, it is possible to create text nodes. The list of text nodes supported by Mau is:
+
+* Text
+* Escaped text
+* Styled text
+* Verbatim text
+* Macros
+** Class
+** Control
+** Footnote
+** Header
+** Image
+** Link
+** Mailto
+** Raw
+** Unicode
+
+
+== The manual
+
+The next chapter of the manual will introduce text and document nodes starting from the simplest syntax and building up to the more complex nodes. This will help to learn Mau in a gentle and rational way.
+
+To make the most out of these chapters, we recommend having a text editor and a terminal handy, where you can experiment writing and processing Mau code.
+
+In the manual, you will be shown an example of the Mau source and (as much as possible) a rendering of that syntax like you see below
+
+. Mau source
+[@source]
 ----
-= A title <----------- Type: header
-
-This is some text. <-- Type: paragraph
-----
-
-=== Subtype
-
-Components can also have a subtype that is configured individually on each one of them. The subtype is used only to select a suitable template for the specific component.
-
-[*source]
-----
-This is some text. <---- Type: paragraph
-                         Subtype: None
-
-[*important]
-This is other text. <--- Type: paragraph
-                         Subtype: important
-----
-
-=== Tags
-
-Mau components can be tagged. Tags are not unique and they act as an additional category that can be used to target components when you want to apply templates.
-
-[*source]
-----
-[*important]
-This is other text. <--- Type: paragraph
-                         Subtype: important
-                         Tags: []
-
-[*important, #python, #rust]
-This is some text. <---- Type: paragraph
-                         Subtype: important
-                         Tags: [python, rust]
-----
-
-== Titles
-
-Document nodes support titles, which are created on a single line of text and attached to the next node that Mau encounters. For example
-
-[*source]
-----
-. Title <------------ Title attached to the following node (paragraph)
-This is some text.
-
-. Another title <---- Title attached to the following node (block)
-====
-A simple block.
-====
+Some Mau source
 ----
 
-== Controls
-
-Mau can render components conditionally through control elements in a document or control macros in a paragraph
-
-[*source]
+[*rendered]
 ----
-@if:condition <------ This renders the paragraph only if the condition is true
-This is some text.
-
-@if:condition <------ This renders the block only if the condition is true
-====
-A simple block.
-====
+The rendered version of the source.
 ----
 
-== Arguments
+Should you want to jump to the explanation of a specific node, at the end of the book you will find a comprehensive reference of all node types with their syntax, supported options, and template fields.
 
-Some Mau components accept arguments, which are not too different from standard function arguments in programming languages. The most important thing to remember is that Mau values are always strings, so arguments do not really have types.
 
-Arguments can appear between round brackets `()`, square brackets `[]`, or directly after a command, depending on the component.
+== Set up a test environment
 
-* Macros receive arguments between round brackets: e.g. `[macro](argument1, argument2, ...)`.
-* Commands receive some arguments directly after the final colon: e.g. `::command:argument1, argument2, ...`.
-* Document nodes receive arguments on a separate line, surrounded by square brackets, e.g. `[argument1, argument2, ...]`.
+The best way to use this manual is to read it chapter by chapter, trying to run the code that is shown in the examples. In this section you will set up a minimal environment that produces visually pleasant output in your browser, so you won't be forced to read raw HTML in your editor (which, however, you can still do if you feel inclined).
 
-In the next chapters there will be plenty of examples to show how to pass arguments and to clarify why commands can receive them in two different ways.
+=== Prerequisites
 
-When specified on a separate line, arguments are attached to the next closest document node, just like titles do. For example
+Make sure you have installed Mau and the HTML visitor plugin as described in the previous chapter. In summary
 
-[*source]
+[@source]
 ----
-[...] <-------------- Arguments attached to the following node (paragraph)
-This is some text.
-
-[...] <-------------- Arguments attached to the following node (block)
-====
-A simple block.
-====
+pip install mau mau-html-visitor
 ----
 
-Arguments, titles and controls can be created in any order, for example
+=== Create the project directory
 
-[*source]
+Create a fresh directory and the files described below
+
+[@source]
 ----
-@if:condition <------ Control applied to the following node (paragraph)
-. Title <------------ Title attached to the following node (paragraph)
-[...] <-------------- Arguments attached to the following node (paragraph)
-This is some text.
-
-[...] <-------------- Arguments attached to the following node (paragraph)
-. Title <------------ Title attached to the following node (paragraph)
-@if:condition <------ Control applied to the following node (paragraph)
-This is other text.
+mkdir mau-playground && cd mau-playground
+mkdir templates
 ----
 
-== Visitors
+The directory structure will be
 
-Once the Mau document has been parsed into an AST, a visitor is called to transform the AST into the final output. At the moment, Mau has two visitors defined in its core, the `BaseVisitor` and the `JinjaVisitor`.
-
-The `BaseVisitor` outputs the content of the AST as YAML, which might be useful for debugging or to persist the output of the parser. The `JinjaVisitor` enables the use of Jinja templates, and defines rules to find templates in the configuration or in the file system.
-
-Mau allows visitors to be defined through plugins, so two more specialised visitors exist, `HTMLVisitor` and `TexVisitor`, which derive the `JinjaVisitor` and use Jinja templates to create respectively HTML and TeX output, and provide custom features like HTML escaping.
-
-@if:mau.visitor.format:=html
+[@source]
 ----
-This documentation has been written using Mau, and the output has been created using the `HTMLVisitor`.
+mau-playground/
+  templates/
+    document.html
+  config.yaml
+  test.mau
 ----
 
-@if:mau.visitor.format:=tex
+=== The configuration file
+
+Create the file `config.yaml` with the following content
+
+. config.yaml
+[@source, yaml]
 ----
-This documentation has been written using Mau, and the output has been created using the `TexVisitor`.
+visitor:
+  html:
+    pretty: true
+  templates:
+    paths:
+      - templates
+----
+
+This tells Mau where to find template files and enables pretty-printed HTML output. We will introduce configuration values while we explore Mau's syntax and give a detailed overview of all possible configuration keys in one of the final chapters.
+
+Please keep in mind that pretty printing HTML often introduces unwanted spaces in `<code>` and `<pre>` tags. It is turned on here mostly because for the first examples you might want to look at the HTML code yourself. Feel free to turn it off at any time with `pretty: false` or simply removing the whole key `html`.
+
+=== The document template
+
+Create the file `templates/document.html` with the following content
+
+. templates/document.html
+[@source, html+jinja]
+----
+<html>
+  <head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/richleland/pygments-css@master/monokai.css">
+  </head>
+  <body>{{ content }}</body>
+</html>
+----
+
+This is a Jinja template. The syntax `{{ content }}` injects the content of the document. The two CSS links pull in [link]("https://watercss.kognise.dev/", "Water.css") for beautiful default typography and a [link]("https://pygments.org/", "Pygments") theme for source code highlighting. Templates will be discussed in great detail in a later chapter.
+
+[*tip]
+----
+[link]("https://watercss.kognise.dev/", "Water.css") is a beautiful minimal drop-in collection of CSS styles developed by [Lexi Mattick](https://github.com/kognise). Thanks Lexi!
+----
+
+=== Your first document
+
+Create the file `test.mau`
+
+. test.mau
+[@source]
+----
+= Hello Mau
+
+This is an example written in *Mau*.
+----
+
+=== Compile and view
+
+To render any source file you create in this directory, run
+
+[@source]
+----
+mau -c config.yaml -i SOURCE_FILE -t mau_html_visitor:HtmlVisitor -o OUTPUT_FILE
+----
+
+So, for our test file the command is
+
+[@source]
+----
+mau -c config.yaml -i test.mau -t mau_html_visitor:HtmlVisitor -o test.html
+----
+
+Open `test.html` with your browser and you should see a nicely formatted page with a header and a paragraph.
+
+
+[*tip]
+----
+Leave the browser tab open. Every time you want to try out a piece of Mau syntax, edit `test.mau`, re-run the command above, and refresh the browser page. Throughout this manual, you will see suggestions to try the examples in your test environment.
 ----

@@ -1,0 +1,230 @@
+:pelican.title:Arguments
+
+@if mau.website==true
+----
+:pelican.series:maubook
+:pelican.series_index:09
+:pelican.template:doc
+----
+
+[id=chapter-arguments]
+= {pelican.title}
+
+
+== How to define arguments
+
+In Mau, *arguments* are used to provide parameter values to a node. Just like labels, arguments are a document node that is not rendered on its own, but attached to next rendered node.
+
+Arguments are specified using the syntax `[ARGUMENTS]`, where `ARGUMENTS` is a comma-separated list of values or key/value pairs.
+
+[@source, group=argument-define, position=mau]
+----
+[arg1, arg2]
+
+The arguments above will be attached to this paragraph.
+----
+
+<< blockgroup:argument-define, *docs
+
+
+== How to use arguments
+
+As it happens for labels, arguments are stored inside a node an are available for the visitor to be inserted in the rendered text. The way they are used, however, depends entirely on the template. While the template engine is a topic for a later chapter, it is worth showing here that labels can be rendered. The following example uses a custom template for a paragraph that attaches all arguments as a list under it.
+
+[@source, group=argument-use, position=mau]
+----
+[arg1, arg2]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+[group=argument-use, position=rendered]
+----
+[arg1, arg2, #with-args]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+<< blockgroup:argument-use, *docs
+
+
+== Argument rules
+
+The definition of arguments follow the same syntax used for macro arguments. In particular, the following rules are in place:
+
+* Arguments are separated by commas.
+* Spaces are irrelevant.
+* Arguments can be quoted and must be if they contain ambiguous characters like commas and brackets.
+
+The following declarations are all equally valid.
+
+[@source, group=argument-rules, position=mau]
+----
+[arg1,arg2]
+[arg1, arg2]
+["arg1", arg2]
+["arg1",  "arg2"]
+----
+
+<< blockgroup:argument-rules, *docs
+
+
+== Named and unnamed arguments
+
+Arguments can be either named or unnamed. Named arguments come in the form `KEY=VALUE` while unnamed ones are just a `VALUE`.
+
+*All unnamed arguments must be specified before named arguments.*
+
+Mau allows you to pass any number of values and to define keys on the fly. Specific node types (introduced in later chapters) will support or require certain unnamed or named arguments to be added to them, but you are still free to add custom ones.
+
+[@source, group=argument-named-unnamed, position=mau]
+----
+[unnamed1, unnamed2, name1=value1, name2=value2]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+[group=argument-named-unnamed, position=rendered]
+----
+[unnamed1, unnamed2, #with-args, name1=value1, name2=value2]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+<< blockgroup:argument-named-unnamed, *docs
+
+
+== Tags
+
+Unnamed arguments that start with a `#` are stored as *tags* and kept separate from the normal unnamed arguments.
+
+[@source, group=argument-tags, position=mau]
+----
+[arg1, arg2, #tag1]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+[group=argument-tags, position=rendered]
+----
+[arg1, arg2, #tag1, #with-args]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+<< blockgroup:argument-tags, *docs
+
+
+=== Tags and other arguments
+
+Tags are unnamed arguments, so they must appear before named ones, but can be freely mixed with other unnamed arguments.
+
+[@source, group=argument-tags-and-other, position=mau]
+----
+[arg1, #tag1, arg2, #tag2, key1=value1]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+[group=argument-tags-and-other, position=rendered]
+----
+[arg1, #tag1, arg2, #tag2, #with-args, key1=value1]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+<< blockgroup:argument-tags-and-other, *docs
+
+== Subtypes
+
+Unnamed arguments that start with a `*` are considered *subtypes*. Subtypes, just like tags, are extremely useful to customise the rendering of a node, and will be used in a later chapter.
+
+*For each set of arguments, there can be only one subtype.*
+
+[@source, group=argument-subtypes, position=mau]
+----
+[arg1, arg2, *some-subtype]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+[group=argument-subtypes, position=rendered]
+----
+[arg1, arg2, *some-subtype, #with-args]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+<< blockgroup:argument-subtypes, *docs
+
+
+=== Subtypes and other arguments
+
+Subtypes are unnamed arguments, so they must appear before named ones, but can be freely mixed with other unnamed arguments.
+
+[@source, group=argument-subtypes-and-other, position=mau]
+----
+[arg1, *some-subtype, arg2, key1=value1]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+[group=argument-subtypes-and-other, position=rendered]
+----
+[arg1, *some-subtype, arg2, #with-args, key1=value1]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+<< blockgroup:argument-subtypes-and-other, *docs
+
+
+== Aliases
+
+Unnamed arguments that start with a `@` are considered *aliases*. Aliases are different from tags and subtypes. They are not stored inside the node, but expanded into a set of named arguments and subtype that are added to the arguments being processed.
+
+*For each set of arguments, there can be only one alias.*
+
+In the next examples, the alias `@demo` has been defined as `*demosubtype, demokey=demovalue`.
+
+[@source, group=argument-aliases, position=mau]
+----
+[arg1, arg2, @demo]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+[group=argument-aliases, position=rendered]
+----
+[arg1, arg2, @demo, #with-args]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+<< blockgroup:argument-aliases, *docs
+
+
+=== Aliases and other arguments
+
+Aliases are unnamed arguments, so they must appear before named ones, but can be freely mixed with other unnamed arguments.
+
+[@source, group=argument-aliases-and-other, position=mau]
+----
+[arg1, @demo, arg2, key1=value1]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+[group=argument-aliases-and-other, position=rendered]
+----
+[arg1, @demo, arg2, #with-args, key1=value1]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+<< blockgroup:argument-aliases-and-other, *docs
+
+
+== Multiple argument definitions
+
+Just like labels, arguments are collected in a buffer and assigned to the next rendered node. Multiple adjacent argument definitions will result in the last one overwriting all the others.
+
+[@source, group=argument-multiple, position=mau]
+----
+[arg1, arg2]
+[arg3, #tag1, arg4]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+[group=argument-multiple, position=rendered]
+----
+[arg1, arg2]
+[arg3, #tag1, arg4, #with-args]
+This paragraph shows the arguments attached to it thanks to a custom template.
+----
+
+<< blockgroup:argument-multiple, *docs

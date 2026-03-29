@@ -1,0 +1,225 @@
+:pelican.title:Demo
+:pelican.template:demo
+:pelican.save_as:demo.html
+
+. Text styles
+[group=text-styles, position=header]
+----
+Text can be styled using simple inline syntax.
+----
+
+. Mau source
+[group=text-styles, position=source]
+++++
+[@source]
+----
+Stars identify *strong* text.
+
+Underscores for _emphasized_ text.
+
+Carets for ^superscript^ and tildes for ~subscript~.
+
+Backticks are used for `verbatim` text.
+----
+++++
+
+. Mau output
+[group=text-styles, position=output]
+----
+Stars identify *strong* text.
+
+Underscores for _emphasized_ text.
+
+Carets for ^superscript^ and tildes for ~subscript~.
+
+Backticks are used for `verbatim` text.
+----
+
+<< blockgroup:text-styles
+
+
+. Paragraphs
+[group=paragraphs, position=header]
+----
+Paragraphs of text can contain style and macros.
+----
+
+. Mau source
+[group=paragraphs, position=source]
+++++
+[@source]
+----
+Paragraphs are separated by empty lines.
+
+Paragraphs can contain macros.
+The source code can be found
+at [link](https://github.com/Project-Mau/mau).
+----
+++++
+
+. Mau output
+[group=paragraphs, position=output]
+----
+Paragraphs are separated by empty lines.
+
+Paragraphs can contain macros. The source code can be found at [link](https://github.com/Project-Mau/mau).
+----
+
+<< blockgroup:paragraphs
+
+
+. Variables
+[group=variables, position=header]
+----
+Variables can be defined inside and outside Mau documents and used to customise the output.
+----
+
+. Mau source
+[group=variables, position=source]
+++++
+[@source]
+----
+:answer:42
+
+Mau supports variables. The answer is {answer}.
+
+@if answer == 42
+This paragraph is rendered conditionally.
+----
+++++
+
+. Mau output
+[group=variables, position=output]
+----
+:answer:42
+
+Mau supports variables. The answer is {answer}.
+
+@if answer == 42
+This paragraph is rendered conditionally.
+----
+
+<< blockgroup:variables
+
+
+. Headers and footnotes
+[group=headers, position=header]
+----
+Mau has full support for headers and footnotes.
+----
+
+. Mau source
+[group=headers, position=source]
+++++
+[@source]
+----
+= Mau has headers
+
+== Mau has subheaders
+
+[footnote=note]
+@@@@
+This is a footnote.
+@@@@
+
+Paragraphs can contain footnotes[footnote](note).
+----
+++++
+
+. Mau output
+[group=headers, position=output]
+----
+= Mau has headers
+
+== Mau has subheaders
+
+[footnote=note]
+@@@@
+This is a footnote.
+@@@@
+
+Paragraphs can contain footnotes[footnote](note).
+----
+
+<< blockgroup:headers
+
+
+. Lists
+[group=lists, position=header]
+----
+Mau lists are very flexible and can be easily interrupted and restarted.
+----
+
+. Mau source
+[group=lists, position=source]
+++++
+[@source]
+----
+# Lists can be
+# Ordered
+** Or unordered
+** Both with multiple levels
+
+And can be interrupted
+
+[start=auto]
+# And restarted
+# Automatically
+----
+++++
+
+. Mau output
+[group=lists, position=output]
+----
+# Lists can be
+# Ordered
+** Or unordered
+** Both with multiple levels
+
+And can be interrupted
+
+[start=auto]
+# And restarted
+# Automatically
+----
+
+<< blockgroup:lists
+
+
+. Blocks
+[group=blocks, position=header]
+----
+Blocks are a powerful structure that can isolate and manipulate the content in different ways.
+----
+
+. Mau source
+[group=blocks, position=source]
+++++
+[@source]
+----
+.cite Anonymous
+[*quote]
+@@@@
+Blocks can be used in multiple ways such as quotes.
+@@@@
+----
+++++
+
+. Mau output
+[group=blocks, position=output]
+----
+.cite Anonymous
+[*quote]
+@@@@
+Blocks can be used in multiple ways such as quotes.
+@@@@
+----
+
+<< blockgroup:blocks
+
+
+[*more]
+Mau has many other features like including external content, source code highlighting, block engines, and rich templating options. In this documentation Mau is rendered using this website's templates and CSS, but the possibilities are endless.
+
+[*more]
+Read the [link]("\{filename}01_Introduction.mau", "full documentation").

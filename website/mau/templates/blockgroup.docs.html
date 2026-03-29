@@ -1,0 +1,49 @@
+<div class="container-fluid mb-3">
+  <div class="row">
+    <div class="col-8">
+      <div class="code mb-3 mt-1">
+        <div class="title px-2">Mau source code</div>
+        {{ items.mau }}
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-8">
+      <ul class="nav nav-bordered" id="{{ name }}-tab" role="tablist">
+        {% if items.rendered %}
+        <li class="nav-item">
+          <a class="nav-link active" id="{{ name }}-tab-rendered" data-toggle="tab" href="#{{ name }}-tab-rendered-content" role="tab" aria-controls="{{ name }}-tab-rendered-content" aria-selected="true">Rendered HTML</a>
+        </li>
+        {% endif %}
+        {% if items.source %}
+        <li class="nav-item">
+          <a class="nav-link" id="{{ name }}-tab-source" data-toggle="tab" href="#{{ name }}-tab-source-content" role="tab" aria-controls="{{ name }}-tab-source-content" aria-selected="false">HTML Code</a>
+        </li>
+        {% endif %}
+        {% if items.data %}
+        <li class="nav-item">
+          <a class="nav-link" id="{{ name }}-tab-data" data-toggle="tab" href="#{{ name }}-tab-data-content" role="tab" aria-controls="{{ name }}-tab-data-content" aria-selected="false">Node Data</a>
+        </li>
+        {% endif %}
+      </ul>
+      <div class="tab-content" id="{{ name }}-tabContent">
+        {% if items.rendered %}
+        <div class="tab-pane bg-light fade p-3 show active" id="{{ name }}-tab-rendered-content" role="tabpanel" aria-labelledby="{{ name }}-tab-rendered">
+          {{ items.rendered }}
+        </div>
+        {% endif %}
+        {% if items.source %}
+        <div class="tab-pane bg-light fade p-3" id="{{ name }}-tab-source-content" role="tabpanel" aria-labelledby="{{ name }}-tab-source">
+          {{ items.source }}
+        </div>
+        {% endif %}
+        {% if items.data %}
+        <div class="tab-pane bg-light fade p-3" id="{{ name }}-tab-data-content" role="tabpanel" aria-labelledby="{{ name }}-tab-data">
+          {{ items.data }}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+

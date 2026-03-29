@@ -1,6 +1,6 @@
 :pelican.title:Introduction
 
-@if:website:&true
+@if mau.website==true
 ----
 :pelican.series:maubook
 :pelican.series_index:1
@@ -10,37 +10,56 @@
 [id=chapter-introduction]
 = {pelican.title}
 
+
+.cite Frank Herbert, _Dune_ (1965)
 [*quote]
 ----
 A beginning is the time for taking the most delicate care that the balances are correct.
 ----
-Frank Herbert, _Dune_ (1965)
 
 
 Mau is a lightweight markup language heavily inspired by Markdown and AsciiDoc that makes it a breeze to write blog posts or books. If you already know Markdown or AsciiDoc you already know which type of software Mau is, and you will quickly learn its syntax.
 
-The main goal of Mau, however, is to provide a _customisable_ markup language. While Mau's syntax is fixed by its implementation, its output is created through user-provided templates. This strategy gives the user great flexibility with no added complexity.
+The main goal of Mau, however, is to provide a _customisable_ markup language. Mau syntax is translated into an AST (Abstract Syntax Tree) just like a programming language, and rendered into its output through user-provided templates.
 
-I currently use Mau to write posts for my blog [link](https://www.thedigitalcatonline.com,"The Digital Cat") and to write books like [link](https://leanpub.com/clean-architectures-in-python, "Clean Architectures in Python"). This documentation is also written using Mau.
+This strategy means that Mau provides the following features:
+
+* Multiple output formats from the same source (HTML, PDF, ...).
+* Highly customisable output through Jinja templates.
+
+
+== Examples
+
+You can see actual examples of rendered Mau documents in the following works:
+
+* This documentation (Mau to HTML).
+* The blog [link](https://www.thedigitalcatonline.com,"The Digital Cat") (Mau to HTML).
+* The book [link](https://leanpub.com/clean-architectures-in-python, "Clean Architectures in Python") (Mau to PDF).
 
 As you can see, the system is production-ready, and you can start using it today.
+
 
 == Features
 
 Mau's main features are
 
-* Simple markup syntax
-* A stand-alone implementation that you can run locally on any system that supports Python3
-* A plugin for Pelican that allows you to use Mau to write blog posts and website pages
-* Full support for a good range of standard HTML features (paragraphs, lists, headers, ...) and for some advanced ones such as admonitions, code callouts, includes, and footnotes.
-* Extremely configurable output using Jinja2 templates
-* PDF creation using TeX (since version 3)
+* Simple text-based markup syntax.
+* A stand-alone implementation that you can run locally on any system that supports Python3.
+* A plugin for Pelican that allows you to use Mau to write blog posts and website pages.
+* Extremely configurable output using Jinja2 templates.
+* A plugin system that allows to easily create new output formats.
+* A plugin for HTML output.
+* A plugin for TeX output (since version 3) that can then be compiled into PDF.
+
 
 == Mau versions
 
-This documentation covers Mau version 4.x.
+This documentation covers Mau version 5.x.
 
 Previous versions are not supported any more and won't receive any bug fixes.
+
+Mau version 5 changed some parts of the Mau syntax in a non-backward compatible way. A section of this documentation will provide a good overview of the major changes.
+
 
 == How to contribute
 
@@ -54,4 +73,3 @@ In particular, you might be interested in:
 
 If you find Mau useful, please spread the word and share the link to this documentation.
 
-::footnotes:

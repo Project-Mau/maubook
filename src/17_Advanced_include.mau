@@ -1,0 +1,146 @@
+:pelican.title:Advanced include
+
+@if mau.website==true
+----
+:pelican.series:maubook
+:pelican.series_index:17
+:pelican.template:doc
+----
+
+[id=chapter-advanced-include]
+= {pelican.title}
+
+
+== Nested include
+
+When Mau includes another Mau file, the content is parsed and then added to the current AST. This means that you can include a file that includes another file.
+
+The following example will use the files `aux/included-text-a.mau` and `aux/included-text-b.mau` that contain the following code
+
+. aux/included-text-a.mau
+[@source]
+----
+<< mau:aux/included-text-b.mau
+----
+
+. aux/included-text-b.mau
+[@source]
+----
+=== Included content
+
+This is a file with *Mau syntax*.
+----
+
+Both files are reachable by the tool that builds the website using that path.
+
+[@source, group=advanced-include-nested, position=mau]
+====
+<< mau:aux/included-text-a.mau
+====
+
+[group=advanced-include-nested, position=rendered]
+====
+<< mau:aux/included-text-a.mau
+====
+
+<< blockgroup:advanced-include-nested, *docs
+
+
+== Include loops
+
+Mau detects include loops such as
+
+* A file includes itself.
+* File A includes file B which includes file A.
+
+If such a case occurs, Mau will stop processing the file and signal the issue.
+
+
+== Included files and environment
+
+Included files are parsed using the current environment, and this is inherited at every level of a nested inclusion.
+
+The following example will use the files `aux/included-text-env-a.mau` and `aux/included-text-env-b.mau` that contain the following code
+
+. aux/included-text-env-a.mau
+[@source]
+----
+The answer will be: {answer}
+
+<< mau:aux/included-text-env-b.mau
+----
+
+. aux/included-text-env-b.mau
+[@source]
+----
+The answer is: {answer}
+----
+
+Both files are reachable by the tool that builds the website using that path.
+
+[@source, group=advanced-include-env, position=mau]
+====
+:answer:42
+
+<< mau:aux/included-text-env-a.mau
+====
+
+[group=advanced-include-env, position=rendered]
+====
+:answer:42
+
+<< mau:aux/included-text-env-a.mau
+====
+
+<< blockgroup:advanced-include-env, *docs
+
+
+== Passing new variables to included files
+
+Mau allows you to pass new variables to an included file, in a way similar to a function call. To do that, use the syntax `call:NAME=VALUE` in the include arguments. The variables will become part of the included file environment, and thus will be automatically passed to any nested inclusion.
+
+The following example will use the files `aux/included-text-env-a.mau` and `aux/included-text-env-b.mau` seen above.
+
+[@source, group=advanced-include-call, position=mau]
+====
+<< mau:aux/included-text-env-a.mau, call:answer=42
+====
+
+[group=advanced-include-call, position=rendered]
+====
+<< mau:aux/included-text-env-a.mau, call:answer=42
+====
+
+<< blockgroup:advanced-include-call, *docs
+
+
+== Prevent the environment from being passed
+
+You can prevent the environment to the automatically passed to the included file using `pass_environment=false`.
+
+The following example will use the file `aux/included-text-env-a.mau` seen above. The following code will fail with an error `Parser error: Variable 'answer' has not been defined.` in `aux/included-text-env-a.mau`.
+
+[@source, group=advanced-include-call-prevent, position=mau]
+====
+:answer:42
+
+<< mau:aux/included-text-env-a.mau, pass_environment=false
+====
+
+<< blockgroup:advanced-include-call-prevent, *docs
+
+
+=== Environment and call arguments
+
+When the option `pass_environment=false` is set, the included piece of Mau text still receives all the arguments marked with the prefix `call:`.
+
+In the following example, the included text will not see the variable `answer`, but will see a variable called `value`.
+
+[@source, group=advanced-include-call-prevent-and-arguments, position=mau]
+====
+:answer:42
+
+<< mau:aux/included-text-env-a.mau, pass_environment=false, call:value=123
+====
+
+<< blockgroup:advanced-include-call-prevent, *docs

@@ -1,85 +1,108 @@
 :pelican.title:Install and Run Mau
 
-@if:website:&true
+@if mau.website==true
 ----
 :pelican.series:maubook
-:pelican.series_index:1
+:pelican.series_index:2
 :pelican.template:doc
 ----
 
 [id=chapter-install-and-run-mau]
 = {pelican.title}
 
-[*quote]
-----
-"I’ll install a two-way bug so Pris, you can hear us and we can hear you, and I’ll rig up an alarm system that any of the four of us can set off. It’s obvious that the synthetic identities didn’t work out, even Garland’s."
-----
-Philip K. Dick, _Do Androids Dream of Electric Sheep?_ (1968)
 
 This chapter details how to install Mau both as a stand-alone tool and as a plugin for Pelican. The only requirements are a working Python3 installation and a virtual environment.
 
 While Python comes preinstalled in several operating systems these days, you can find detailed instructions on how to install it on the Python official website. Virtual environments are covered in the official documentation, but you might want to also explore tools to manage them, like [link](https://github.com/pyenv/pyenv,pyenv). However, these are not mandatory to run Mau.
 
+
 == Install Mau as a stand-alone tool
 
 Mau is available [link]("https://pypi.org/project/mau/", "on PyPI") and to install it you just need to run
 
-[*source]
+[@source]
 ----
 pip install mau
 ----
 
 At this point you should have the command line tool `mau` available. You can test it with
 
-[*source]
+[@source]
 ----
 mau --version
 ----
 
 You can get help directly on the command line running
 
-[*source]
+[@source]
 ----
 mau --help
 ----
 
-The option `-f` is used to specify the output format, and the only output available out of the box is `yaml`, which prints out the Abstract Syntax Tree using YAML. To render Mau source code you need a _visitor plugin_.
+The help text lists the available output formats under the option `-t`. After a fresh installation, Mau provides only the formats `core:YamlVisitor` and `core:JinjaVisitor`.
 
-At the moment there are two plugins available: the [link]("https://pypi.org/project/mau_html_visitor/", "HTML visitor") and the [link]("https://pypi.org/project/mau_tex_visitor/", "TeX visitor"). You can install only one of them or both.
+[@source]
+----
+  -t {core:YamlVisitor,core:JinjaVisitor}, --visitor {core:YamlVisitor,core:JinjaVisitor}
+                        Output format (default: None)
+----
 
-[*source]
+
+== Install visitors
+
+Mau renders its output through so-called _visitors_ that are available as plugins.
+
+The HTML output plugin source code is available at [link]("https://pypi.org/project/mau_html_visitor/", "HTML visitor"). You can install it with
+
+[@source]
 ----
 pip install mau-html-visitor
+----
+
+The TeX output plugin source code is available at [link]("https://pypi.org/project/mau_tex_visitor/", "TeX visitor"). You can install it with
+
+[@source]
+----
 pip install mau-tex-visitor
 ----
 
-Now, if you run `mau --help` you will see the new output format available to the option `-f`.
+After you install plugins, their output format is added to the help output
+
+[@source]
+----
+  -t {mau_html_visitor:HtmlVisitor,core:YamlVisitor,core:JinjaVisitor}, --visitor {mau_html_visitor:HtmlVisitor,core:YamlVisitor,core:JinjaVisitor}
+                        Output format (default: None)
+----
+
+As you can notice, Mau provides two visitors out-of-the-box, `core:YamlVisitor` and `core:JinjaVisitor`, but those are not useful for an everyday usage. Plugins provide visitors whose name is `module:class`, where `module` is the Python module corresponding to the plugin (`mau_html_visitor` in the example above) and `class` is the name of the Python class that implements the visitor (`HtmlVisitor` in the example above).
+
 
 == Run Mau as a stand-alone tool
 
 The simplest command line for Mau is
 
-[*source]
+[@source]
 ----
-mau -f FORMAT -i INPUT
+mau -i INPUT -t FORMAT
 ----
 
-that reads the Mau source file `INPUT` and converts it into the desired format saving the output in a file called `INPUT.EXT`, where `EXT` is a suitable extension that depends on the chosen format. If the input file has the extension `.mau` that will be automatically removed.
+that reads the Mau source file `INPUT` and converts it into the desired `FORMAT`, saving the output in a file called `INPUT.EXT`, where `EXT` is a suitable extension that depends on the chosen format. If the input file has the extension `.mau` that will be automatically removed.
 
-If you want to specify the output format and the name of the output file you can use the two options `-f` and `-o`
+You can specify the name of the output file using `-o`
 
-[*source]
+[@source]
 ----
 mau -f FORMAT -i INPUT -o OUTPUT
 ----
 
-where `FORMAT` is one of the output formats that Mau supports, and both `INPUT` and `OUTPUT` are full paths, extensions included.
+Please note that if you specify the output file no extension will be added automatically.
+
 
 === Example
 
 Make sure you installed the HTML visitor and create the file `test.mau` in the current directory with this content
 
-[*source]
+[@source]
 ----
 = A test
 
@@ -88,14 +111,14 @@ This is a test for the Mau markup processor.
 
 Now you can run
 
-[*source]
+[@source]
 ----
-mau -f html -i test.mau -o test.html
+mau -t mau_html_visitor:HtmlVisitor -i test.mau -o test.html
 ----
 
 That will parse the content of `test.mau` and render it as HTML into `test.html`. The content of that file is
 
-[*source,html]
+[@source,html]
 ----
 <html>
   <head>
@@ -111,37 +134,38 @@ That will parse the content of `test.mau` and render it as HTML into `test.html`
 
 You can now open the output file with your browser
 
-[*source]
+[@source]
 ----
 firefox test.html
 ----
 
 and enjoy your first document created with Mau.
 
+
 === Configuration file
 
 Mau supports a configuration file written in YAML that can be loaded with the option `-c`
 
-[*source]
+[@source]
 ----
-mau -c config.yml -f html -i test.mau -o test.html
+mau -c config.yaml -t mau_html_visitor:HtmlVisitor -i test.mau -o test.html
 ----
 
-:configuration-link:[link](\{filename}19_Configuration.mau, "Configuration")
+:configuration-link:[link]({{filename}}27_Configuration.mau, "Configuration")
 :configuration-header:[header](chapter-configuration)
 
-:basic-syntax-link:[link](\{filename}04_Basic_syntax.mau, "Basic syntax")
+:basic-syntax-link:[link]({{filename}}04_Basic_syntax.mau, "Basic syntax")
 :basic-syntax-header:[header](chapter-basic-syntax)
 
-Each value defined in the config file is stored as a variable and can be used in the Mau source. A complete description of the configuration file can be found in [@ifeval:website:&true](configuration-link, configuration-header). You can learn more about variables in Mau documents in [@ifeval:website:&true](basic-syntax-link, basic-syntax-header).
+Each value defined in the config file is stored as a variable and can be used in the Mau source. A complete description of the configuration file can be found in [ifeval:mau.website==true](configuration-link, configuration-header). You can learn more about variables in Mau documents in [ifeval:mau.website==true](basic-syntax-link, basic-syntax-header).
+
 
 == Using Mau programmatically
 
-:python-interface-link:[link](\{filename}18_Python_interface.mau, "Python interface")
+:python-interface-link:[link]({{filename}}28_Python_interface.mau, "Python interface")
 :python-interface-header:[header](chapter-python-interface)
 
-You can use Mau programmatically in your Python code. See [@ifeval:website:&true](python-interface-link, python-interface-header) to know more about the API.
+You can use Mau programmatically in your Python code. See [ifeval:mau.website==true](python-interface-link, python-interface-header) to know more about the API.
 
 That chapter also details how to use Mau to write posts and pages in [link](https://docs.getpelican.com/en/latest/, Pelican) through a specific plugin.
 
-::footnotes:

@@ -1,0 +1,61 @@
+:pelican.title:Horizontal rule
+
+@if mau.website==true
+----
+:pelican.series:maubook
+:pelican.series_index:13
+:pelican.template:doc
+----
+
+[id=chapter-horizontal-rule]
+= {pelican.title}
+
+
+== How to create horizontal rules
+
+A *horizontal rule* or divider can be created with three dashes on an isolated line.
+
+[@source, group=horizontal-rule-create, position=mau, marker_delimiter="|"]
+----
+---
+----
+
+[group=horizontal-rule-create, position=rendered]
+----
+---
+----
+
+<< blockgroup:horizontal-rule-create, *docs
+
+== Labels and arguments
+
+Horizontal rules support arguments and labels.
+
+[@source, group=horizontal-rule-labels-arguments, position=mau, marker_delimiter="|"]
+----
+[arg, #tag, *subtype, key=value]
+. A title for the rule
+---
+----
+
+<< blockgroup:horizontal-rule-labels-arguments, *docs
+
+
+== Control conditions
+
+Horizontal rules also support control conditions.
+
+[@source, group=horizontal-rule-control, position=mau, marker_delimiter="|"]
+----
+:var:42
+
+// This will be rendered.
+@if var == 42
+---
+
+// This will NOT be rendered.
+@if var == 43
+---
+----
+
+<< blockgroup:horizontal-rule-control, *docs

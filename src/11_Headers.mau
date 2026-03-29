@@ -1,0 +1,175 @@
+:pelican.title:Headers
+
+@if mau.website==true
+----
+:pelican.series:maubook
+:pelican.series_index:11
+:pelican.template:doc
+----
+
+[id=chapter-headers]
+= {pelican.title}
+
+
+== How to create headers
+
+*Headers* are document nodes created with one or more consecutive symbols `=`. The symbol is repeated to increase the level of the header. The higher the level, the deeper the header is nested.
+
+[@source, group=header-levels, position=mau, marker_delimiter="|"]
+----
+= Header 1
+== Header 2
+=== Header 3
+==== Header 4
+===== Header 5
+====== Header 6
+----
+
+[group=header-levels, position=rendered]
+----
+= Header 1
+== Header 2
+=== Header 3
+==== Header 4
+===== Header 5
+====== Header 6
+----
+
+<< blockgroup:header-levels, *docs
+
+
+== Maximum level
+
+While HTML headers go up to level 6, Mau allows you to define headers of any level.
+
+[@source, group=header-max-level, position=mau, marker_delimiter="|"]
+----
+======== Header 8
+
+This is a header of level 8, which is transformed into a `<h6>` by the current visitor and the template used for it.
+----
+
+[group=header-max-level, position=rendered]
+----
+======== Header 8
+
+This is a header of level 8, which is transformed into a `<h6>` by the current visitor and the template used for it.
+----
+
+<< blockgroup:header-max-level, *docs
+
+
+== Headers and styles
+
+While it's generally avoided for stylistic reasons, headers accept styled text just like paragraphs.
+
+[@source, group=header-styles, position=mau, marker_delimiter="|"]
+----
+=== Header with `verbatim` and *strong* text
+----
+
+[group=header-styles, position=rendered]
+----
+=== Header with `verbatim` and *strong* text
+----
+
+<< blockgroup:header-styles, *docs
+
+
+== Labels and arguments
+
+Headers support labels and arguments.
+
+[@source, group=header-label-arguments, position=mau, marker_delimiter="|"]
+----
+[arg1, arg2]
+.details Some details
+=== Header 3
+The labels above will be attached to the header and shown next to it (thanks to a custom template).
+----
+
+[group=header-label-arguments, position=rendered]
+----
+[arg1, arg2, #with-labels]
+.details Some details
+=== Header 3
+The labels above will be attached to the header and shown next to it (thanks to a custom template).
+----
+
+<< blockgroup:header-label-arguments, *docs
+
+
+== Control conditions
+
+Headers also support control conditions.
+
+[@source, group=header-control-conditions, position=mau, marker_delimiter="|"]
+----
+:var:44
+
+@if var==42
+[arg1, arg2]
+.details Some details
+=== This header won't be rendered
+
+=== This header won't receive arguments or labels
+----
+
+[group=header-control-conditions, position=rendered]
+----
+:var:44
+
+@if var==42
+[arg1, arg2]
+.details Some details
+=== This header won't be rendered
+
+=== This header won't receive arguments or labels
+----
+
+<< blockgroup:header-control-conditions, *docs
+
+
+== Macro header
+
+The macro `header` can create a link to an existing header in the document. First, the header must be given an internal unique name with the argument `name`. Then, in any paragraph (even multiple times) you can call the macro to generate a link.
+
+[@source, group=header-macro-header, position=mau, marker_delimiter="|"]
+----
+[name=myheader]
+=== This header has the name myheader
+
+This paragraph contains a [header](myheader, "Link to the header") with some attached text.
+----
+
+[group=header-macro-header, position=rendered]
+----
+[name=myheader]
+=== This header has the name myheader
+
+This paragraph contains a [header](myheader, "Link to the header") with some attached text.
+----
+
+<< blockgroup:header-macro-header, *docs
+
+== Macro header without text
+
+When the macro `header` is called without passing an explicit text for the link, it uses the text of the header itself as text for the link.
+
+[@source, group=header-macro-header-no-text, position=mau, marker_delimiter="|"]
+----
+[name=myheader]
+=== This header has the name myheader
+
+This paragraph contains a link to [header](myheader) with some attached text.
+----
+
+[group=header-macro-header-no-text, position=rendered]
+----
+[name=myheader]
+=== This header has the name myheader
+
+This paragraph contains a link to [header](myheader) with some attached text.
+----
+
+<< blockgroup:header-macro-header-no-text, *docs

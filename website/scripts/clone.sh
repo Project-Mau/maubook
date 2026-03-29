@@ -6,11 +6,12 @@ set -e
 source ../scripts/common.sh
 
 # Remove old source files
-rm ${WEBSITE_CONTENT_DIR}/*.mau
+rm -fR ${WEBSITE_CONTENT_DIR}/*
+mkdir ${WEBSITE_CONTENT_DIR}/other
 
 # Copy the source files
-cp ../${SOURCES_DIR_ROOT}/*.mau ${WEBSITE_CONTENT_DIR}
+cp -r ../${SOURCES_DIR_ROOT}/* ${WEBSITE_CONTENT_DIR}
 
-# Copy other pages
-cp ${WEBSITE_OTHER_PAGES_DIR}/*.mau ${WEBSITE_CONTENT_DIR}
+# Move other pages
+mv ${WEBSITE_OTHER_PAGES_DIR} ${WEBSITE_CONTENT_DIR}
 

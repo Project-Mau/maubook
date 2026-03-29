@@ -6,7 +6,7 @@ set -e
 source ../scripts/common.sh
 
 # Remove old source files
-rm ${WEBSITE_CONTENT_DIR}/*.mau
+rm -f ${WEBSITE_CONTENT_DIR}/*.mau
 
 # Copy the source files
 cp ../${SOURCES_DIR_ROOT}/*.mau ${WEBSITE_CONTENT_DIR}

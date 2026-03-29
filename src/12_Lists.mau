@@ -1,0 +1,223 @@
+:pelican.title:Lists
+
+@if mau.website==true
+----
+:pelican.series:maubook
+:pelican.series_index:12
+:pelican.template:doc
+----
+
+[id=chapter-lists]
+= {pelican.title}
+
+
+== How to create unordered lists
+
+Mau supports the creation of *unordered lists*. You can create them using one or more characters `*` according to the level of the element
+
+[@source, group=list-unordered-lists, position=mau, marker_delimiter="|"]
+----
+* List item
+** Nested list item
+*** Nested list item
+* List item
+** Another nested list item
+* List item
+----
+
+[group=list-unordered-lists, position=rendered]
+----
+* List item
+** Nested list item
+*** Nested list item
+* List item
+** Another nested list item
+* List item
+----
+
+<< blockgroup:list-unordered-lists, *docs
+
+
+== How to create ordered lists
+
+You can use the character `#` to create an ordered list
+
+[@source, group=list-ordered-lists, position=mau, marker_delimiter="|"]
+----
+# Step 1
+# Step 2
+## Step 2a
+## Step 2b
+# Step 3
+----
+
+[group=list-ordered-lists, position=rendered]
+----
+# Step 1
+# Step 2
+## Step 2a
+## Step 2b
+# Step 3
+----
+
+<< blockgroup:list-ordered-lists, *docs
+
+
+== Mixed lists
+
+You can mix ordered and unordered lists
+
+[@source, group=list-mixed-lists, position=mau, marker_delimiter="|"]
+----
+* List item
+** Nested list item
+### Ordered item 1
+### Ordered item 2
+### Ordered item 3
+* List item
+----
+
+[group=list-mixed-lists, position=rendered]
+----
+* List item
+** Nested list item
+### Ordered item 1
+### Ordered item 2
+### Ordered item 3
+* List item
+----
+
+<< blockgroup:list-mixed-lists, *docs
+
+== Lists and spaces
+
+All spaces before or after the initial characters are ignored.
+
+[@source, group=list-lists-spaces, position=mau, marker_delimiter="|"]
+----
+* List item
+  ** Nested list item
+    *** Nested list item
+*   List item
+  **    Another nested list item (indented)
+*   List item
+----
+
+[group=list-lists-spaces, position=rendered]
+----
+* List item
+  ** Nested list item
+    *** Nested list item
+*   List item
+  **    Another nested list item (indented)
+*   List item
+----
+
+<< blockgroup:list-lists-spaces, *docs
+
+
+== Starting index
+
+For ordered lists, the default starting index is 1, but this can be changed setting an attribute.
+
+[@source, group=list-starting-index, position=mau, marker_delimiter="|"]
+----
+[start=42]
+# Step 1
+# Step 2
+## Step 2a
+## Step 2b
+# Step 3
+----
+
+[group=list-starting-index, position=rendered]
+----
+[start=42]
+# Step 1
+# Step 2
+## Step 2a
+## Step 2b
+# Step 3
+----
+
+<< blockgroup:list-starting-index, *docs
+
+
+== Split a list
+
+Sometimes, it's useful to have lists split in multiple sections, and have each section continue automatically from the previous one. This can be done setting `start=auto`
+
+[@source, group=list-split, position=mau, marker_delimiter="|"]
+----
+[start=42]
+# Step 1
+# Step 2
+
+This is a paragraph that interrupts the list
+
+[start=auto]
+# Step 3
+# Step 4
+
+This is another paragraph that interrupts the list
+
+[start=auto]
+# Step 5
+# Step 6
+----
+
+[group=list-split, position=rendered]
+----
+[start=42]
+# Step 1
+# Step 2
+
+This is a paragraph that interrupts the list
+
+[start=auto]
+# Step 3
+# Step 4
+
+This is another paragraph that interrupts the list
+
+[start=auto]
+# Step 5
+# Step 6
+----
+
+<< blockgroup:list-split, *docs
+
+
+== Labels and arguments
+
+Lists support arguments and labels.
+
+[@source, group=list-labels-arguments, position=mau, marker_delimiter="|"]
+----
+[arg, #tag, *subtype, key=value]
+* A list
+* With arguments
+----
+
+<< blockgroup:list-labels-arguments, *docs
+
+
+== Control conditions
+
+Lists also support control conditions.
+
+[@source, group=list-control, position=mau, marker_delimiter="|"]
+----
+:var:42
+
+// This will be rendered.
+@if var == 42
+* A list
+
+// This will NOT be rendered.
+@if var == 43
+* Another list
+----
+
+<< blockgroup:list-control, *docs
+

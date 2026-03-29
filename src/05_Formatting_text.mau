@@ -1,6 +1,6 @@
 :pelican.title:Formatting text
 
-@if:website:&true
+@if mau.website==true
 ----
 :pelican.series:maubook
 :pelican.series_index:5
@@ -10,26 +10,18 @@
 [id=chapter-formatting-text]
 = {pelican.title}
 
-[*quote]
-----
-Leafing through the pages, he saw the book was printed in two colours. There seemed to be no pictures, but there were large, beautiful capital letters at the beginning of the chapters. 
-----
-Michael Ende, _The Neverending Story_ (1979)
 
 == Basic styles
 
-Inside paragraphs (and in other elements that support it) you can use text formatting which allows you to give text a certain style. Text formatting is done through symbols, enclosing a set of words between two identical symbols. Currently Mau supports
+Inside paragraphs (and in other elements that support it) you can use *text formatting syntax* that allows you to give text a certain *style*. Text formatting is applied enclosing a set of words between two identical symbols. Currently Mau supports
 
-* `_underscores_`
-* `*stars*`
-* `~tildes~`
-* `^carets^`
-* `\`backticks\``
-* `$dollars$`
-* `%percent%`
+* `_underscore_`
+* `*star*`
+* `~tilde~`
+* `^caret^`
+* `\`backtick\``
 
-. Mau source
-[*source]
+[@source, group=formatting-basic-styles, position=mau]
 ----
 Stars identify *strong* text.
 
@@ -42,7 +34,7 @@ Backticks are used for `verbatim` text.
 $Dollars_and_percents$ are %used_to_escape_text%
 ----
 
-[*rendered]
+[group=formatting-basic-styles, position=rendered]
 ----
 Stars identify *strong* text.
 
@@ -55,33 +47,93 @@ Backticks are used for `verbatim` text.
 $Dollars_and_percents$ are %used_to_escape_text%
 ----
 
-=== Mixing styles
-
-Text styles can be used together but backticks have a very strong behaviour in Mau
-
-. Mau source
-[*source]
+[@source, html, group=formatting-basic-styles, position=source]
 ----
-You can have _*strong and empashized*_ text.
+<p>Stars identify <strong>strong</strong> text.</p>
+
+<p>Underscores for <em>emphasized</em> text.</p>
+
+<p>Carets for <sup>superscript</sup> and tildes for <sub>subscript</sub>.</p>
+
+<p>Backticks are used for <code>verbatim</code> text.</p>
+
+<p>Dollars_and_percents are used_to_escape_text</p>
+----
+
+<< blockgroup:formatting-basic-styles, *docs
+
+[*warning]
+----
+Once again, it's worth reminding you that the rendering above is just the result of the default templates assigned to the styles `star`, `underscore`, and so forth. Nothing prevents you from changing the setup and associate underscore with strong text and stars with emphasized text, for example.
+
+The template engine that allows to customise Mau's behaviour will be introduced in a later chapter.
+----
+
+
+== Split styled text
+
+While paragraphs can be split into multiple contiguous lines, you cannot split styled parts of the paragraph. The beginning and the end of the style must be on the same line.
+
+[@source, group=formatting-split, position=mau]
+----
+This is a *paragraph*
+on _multiple_ lines.
+
+This is _splitting
+the style syntax_,
+and doesn't work.
+----
+
+[group=formatting-split, position=rendered]
+----
+This is a *paragraph*
+on _multiple_ lines.
+
+This is _splitting
+the style syntax_,
+and doesn't work.
+----
+
+[@source, html, group=formatting-split, position=source]
+----
+<p>This is a <strong>paragraph</strong> on <em>multiple</em> lines.</p>
+
+<p>This is _splitting the style syntax_, and doesn't work.</p>
+----
+
+<< blockgroup:formatting-split, *docs
+
+
+== Mixing text styles
+
+The four text styles `underscore`, `star`, `tilde`, and `caret` can be used together with results that depend on the output format.
+
+[@source, group=formatting-mixing, position=mau]
+----
+You can have _*strong and emphasized*_ text.
 
 You can also apply styles to _*`verbatim`*_.
 
-But verbatim will `_*preserve*_` them.
+You can have *^strong superscript^* text or ^*superscript strong*^ (with the same result).
 ----
 
-[*rendered]
+[group=formatting-mixing, position=rendered]
 ----
-You can have _*strong and empashized*_ text.
+You can have _*strong and emphasized*_ text.
 
 You can also apply styles to _*`verbatim`*_.
 
-But verbatim will `_*preserve*_` them.
+You can have *^strong superscript^* text or ^*superscript strong*^ (with the same result).
 ----
 
-Styles can be applied to only part of a word and do not need spaces
+<< blockgroup:formatting-mixing, *docs
 
-. Mau source
-[*source]
+
+== Apply styles to parts of a word
+
+Styles can be applied to parts of words and do not require surrounding spaces.
+
+[@source, group=formatting-parts, position=mau]
 ----
 *S*trategic *H*azard *I*ntervention *E*spionage *L*ogistics *D*irectorate
 
@@ -92,7 +144,7 @@ Parts of words can be ^super^script or ~sub~script.
 There are too many `if`s in this function.
 ----
 
-[*rendered]
+[group=formatting-parts, position=rendered]
 ----
 *S*trategic *H*azard *I*ntervention *E*spionage *L*ogistics *D*irectorate
 
@@ -103,12 +155,31 @@ Parts of words can be ^super^script or ~sub~script.
 There are too many `if`s in this function.
 ----
 
-=== Escaping
+<< blockgroup:formatting-parts, *docs
 
-Using a single style marker doesn't trigger any effect. If you need to use two of them in the sentence, though, you have to escape at least one. Or use `$` and `%`
 
-. Mau source
-[*source]
+== Verbatim and styled text
+
+The backticks preserve the text verbatim, but also style it as code. This means that style syntax inside backticks is not interpreted.
+
+[@source, group=formatting-verbatim, position=mau]
+----
+Backticks `_*preserve*_` the text verbatim.
+----
+
+[group=formatting-verbatim, position=rendered]
+----
+Backticks `_*preserve*_` the text verbatim.
+----
+
+<< blockgroup:formatting-verbatim, *docs
+
+
+== Escaping style markers with backslash
+
+Using a single style marker like `_` or `*` doesn't trigger any effect. If two or more appear independently on a single line, however, you have to escape them to prevent Mau from styling the text they surround. One way to escape them is to use a backslash
+
+[@source, group=formatting-escape-backslash, position=mau]
 ----
 You can use _single *markers.
 
@@ -117,200 +188,51 @@ But you \_need\_ to escape pairs.
 Even though you can escape \_just one_ of the two.
 
 If you have \_more than two\_ it's better to just \_escape\_ all of them.
-
-Or $you_can_just_use_dollars$ and %percents_which_escape_everything%.
-
-Actually $dollars escape %percents%$, and %percents escape $dollars$%.
 ----
 
-[*rendered]
+[group=formatting-escape-backslash, position=rendered]
 ----
 You can use _single *markers.
 
 But you \_need\_ to escape pairs.
 
-Even though you can escape \_only one_ of the two.
+Even though you can escape \_just one_ of the two.
 
 If you have \_more than two\_ it's better to just \_escape\_ all of them.
+----
 
-Or $you_can_just_use_dollars$ and %percents_which_escape_everything%.
+<< blockgroup:formatting-escape-backslash, *docs
+
+
+== Escaping style markers with dollar and percent
+
+Multiple backslashes can easily become difficult to read, so you can use the dollar sign `$` or the percent sign `%` to escape text.
+
+[@source, group=formatting-escape-dollar-percent, position=mau]
+----
+You $can_just_use_dollars$ and %percents_which_escape_everything%.
 
 Actually $dollars escape %percents%$, and %percents escape $dollars$%.
 ----
 
-The purpose of backticks `\`` is to format code, as you will see in the chapter about templates, while the purpose of dollar `$` and percent `%` is just to make it less complicated to represent text that has a lot of special symbols. Dollars and percents escape each other as they are pretty common symbols that you might need to use.
-
-== Text classes
-
-You can assign specific classes to part of the text using the macro `class`. The way classes are used and rendered depends on the output format. If the output is HTML, those will become CSS classes, while PDF output at the moment doesn't do anything specific.
-
-. Mau source
-[*source]
+[group=formatting-escape-dollar-percent, position=rendered]
 ----
-This is [class]("text wrapped", myclass) in a class.
+You $can_just_use_dollars$ and %percents_which_escape_everything%.
+
+Actually $dollars escape %percents%$, and %percents escape $dollars$%.
 ----
 
-The HTML output of the code above is
+<< blockgroup:formatting-escape-dollar-percent, *docs
 
-. HTML output
-[*source,html]
-----
-<p>This is <span class="myclass">text wrapped</span> in a class.</p>
-----
+The purpose of `\`backticks`\` is to format code, while the purpose of dollar `$` and percent `%` is just to make it less complicated to represent text that has a lot of special symbols. Dollars and percents escape each other as they are pretty common symbols that you might need to use.
 
----
 
-You can specify multiple classes as arguments. There is no limit to the number of arguments.
+== Special characters
 
-. Mau source
-[*source]
-----
-This is [class]("text wrapped", myclass1, myclass2) in multiple classes.
-----
+The definition of special character depends on the output format. In HTML, characters like `<` and `>` cannot be used directly as they clash with the markup language syntax. Mau tries as much as possible to automatically escape characters that might be problematic if they don't clash with its own syntax. For example, as this manual is rendered in HTML, I can use the word <tag> without having to escape the angle brackets.
 
-Resulting in
 
-. HTML output
-[*source,html]
-----
-<p>This is <span class="myclass1 myclass2">text wrapped</span> in multiple classes.</p>
-----
+== Unicode
 
-Please note that the text passed to the macro `class` can contain Mau code such as styles.
+Unicode characters can be used directly in the Mau source code, if your editor supports them. This is a volcano: 🌋.
 
-. Mau source
-[*source]
-----
-This is [class]("*text with styles* _wrapped_", "myclass") in a class.
-----
-
-== Horizontal rule
-
-You can add a separator or horizontal rule using three dashes `---` on a separate line.
-
-. Mau source
-[*source]
-----
----
-----
-
-[*rendered]
-----
----
-----
-
-== Links
-
-Since markup languages are mostly used to write hyperlinked documents, links play a big part in the syntax. In Mau, links are created with the macro `link`.
-
-. Mau source
-[*source]
-----
-The source code can be found at [link](https://github.com/Project-Mau/mau).
-----
-
-[*rendered]
-----
-The source code can be found at [link](https://github.com/Project-Mau/mau).
-----
-
-:basic-syntax-link:[link](\{filename}04_Basic_syntax.mau, "Basic syntax")
-:basic-syntax-header:[header](chapter-basic-syntax)
-
-The values between round brackets are arguments (see [@ifeval:website:&true](basic-syntax-link, basic-syntax-header)).
-
-=== Add text to the link
-
-You can add optional text to the link that will replace the URL in the rendered text
-
-. Mau source
-[*source]
-----
-The source code can be found
-on [link](https://github.com/Project-Mau/mau, GitHub).
-----
-
-[*rendered]
-----
-The source code can be found on [link](https://github.com/Project-Mau/mau, GitHub).
-----
-
-=== Using spaces and quotes
-
-If the title contains spaces or the closing parenthesis `)` you need to wrap it between double quotes
-
-. Mau source
-[*source]
-----
-The source code can be found
-on [link](https://github.com/Project-Mau/mau, "the GitHub page").
-----
-
-[*rendered]
-----
-The source code can be found on [link](https://github.com/Project-Mau/mau, "the GitHub page").
-----
-
-Should you need to add quotes to the title you will have to escape them
-
-. Mau source
-[*source]
-----
-The main [link](https://github.com/Project-Mau/mau, "\"repository\"").
-----
-
-[*rendered]
-----
-The main [link](https://github.com/Project-Mau/mau, "\"repository\"").
-----
-
-The same rules are valid for the URL
-
-. Mau source
-[*source]
-----
-A [link]("https://example.org/?q=[a b]","URL with special characters").
-----
-
-[*rendered]
-----
-A [link]("https://example.org/?q=[a b]","URL with special characters").
-----
-
-=== Mailto links
-
-Mailto links can be created with the `mailto` macro, which works like the `link` macro described above.
-
-. Mau source
-[*source]
-----
-Get in touch at [mailto](info@example.com).
-----
-
-[*rendered]
-----
-Get in touch at [mailto](info@example.com).
-----
-
-=== Rich text
-
-The text added to a link is rendered using Mau, so you can include styles or other macros, as long as the output makes sense in the target format. To avoid clashes between Mau syntax and arguments syntax, if you have rich text it is recommended to explicitly mark it as a named `text` argument.
-
-. Mau source
-[*source]
-----
-The source code can be found
-on [link]("https://github.com/Project-Mau/mau", text="*GitHub*").
-----
-
-[*rendered]
-----
-The source code can be found
-on [link]("https://github.com/Project-Mau/mau", text="*GitHub*").
-----
-
-In this case, the syntax `[link]("https://github.com/Project-Mau/mau", "*GitHub*")` would be interpreted as a link with subtype `GitHub` because of the leading `*`.
-
-As for rich text, remember that Mau doesn't understand output formats, it merely uses templates. So, while it is possible in Mau to insert a link as a text for a link, that doesn't make sense in HTML or TeX.
-
-::footnotes:
